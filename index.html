@@ -7,18 +7,18 @@
 <script>try{var _t=localStorage.getItem('mmm-theme');if(_t){document.documentElement.setAttribute('data-theme',_t);}}catch(e){}</script>
 <style>
   :root{
-    --bg:#0b0e11; --panel:#12161c; --panel2:#171c23; --panel3:#1b2129;
-    --border:#232b34; --text:#e6e9ec; --muted:#8b949e; --soft:#d5dae0;
+    --bg:#1d2129; --panel:#252b36; --panel2:#2a303d; --panel3:#2f3542;
+    --border:#39414f; --text:#ece9e2; --muted:#a2aab8; --soft:#d8d5cc;
     --green:#26a69a; --green2:#00c853; --red:#ef5350; --gold:#f0b90b;
     --blue:#448aff; --purple:#ab47bc; --shadow:rgba(0,0,0,.30);
-    --tab-active-bg:#1b2129; --chip-bg:#12161c;
+    --tab-active-bg:#2f3542; --chip-bg:#252b36;
   }
   [data-theme="light"]{
-    --bg:#f2f5f7; --panel:#ffffff; --panel2:#eef2f5; --panel3:#e4eaef;
-    --border:#d5dde4; --text:#17222d; --muted:#5d6d7e; --soft:#2c3e50;
-    --green:#00897b; --green2:#009e4f; --red:#d32f2f; --gold:#9a7b00;
-    --blue:#1565c0; --purple:#7b1fa2; --shadow:rgba(20,40,60,.12);
-    --tab-active-bg:#e4eaef; --chip-bg:#ffffff;
+    --bg:#f7f2e7; --panel:#fffdf6; --panel2:#f2ecdc; --panel3:#eae2cd;
+    --border:#ddd2b8; --text:#2b2620; --muted:#6e6350; --soft:#3a3226;
+    --green:#00796b; --green2:#009e4f; --red:#c62828; --gold:#8a6d00;
+    --blue:#1565c0; --purple:#7b1fa2; --shadow:rgba(60,45,20,.12);
+    --tab-active-bg:#eae2cd; --chip-bg:#fffdf6;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -255,23 +255,95 @@
   .callout{border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:12px;padding:12px;margin:14px 0;background:var(--panel2)}
   .mini-sec h4{margin:14px 0 4px;font-size:15px}
   .mini-sec ul{margin:6px 0}
+
+  /* ===== v7: temas suavizados + color por tema ===== */
+  /* (los valores de :root y [data-theme="light"] se reemplazan abajo en el script) */
+  .a-modo{--acc:#d97706}.a-fractalidad{--acc:#0284c7}.a-idea{--acc:#16a34a}.a-figuras{--acc:#dc2626}
+  .a-fibonacci1{--acc:#2563eb}.a-fibonacci2{--acc:#7c3aed}.a-divergencia{--acc:#db2777}.a-velas{--acc:#ea580c}
+  .a-confirmaciones{--acc:#0891b2}.a-riesgo{--acc:#9f1239}.a-bitacora{--acc:#65a30d}.a-fundamental{--acc:#b45309}
+  .a-volumen{--acc:#4f46e5}.a-exness{--acc:#0d9488}.a-copy{--acc:#9333ea}.a-reglas{--acc:#c2410c}
+  .a-ejemplos{--acc:#be185d}.a-curso{--acc:#475569}.a-indice{--acc:#64748b}.a-receta{--acc:#d97706}
+  .a-galeria{--acc:#0e7490}.a-grafica{--acc:#15803d}.a-niveles{--acc:#0f766e}.a-calculadora{--acc:#2563eb}
+  .a-journal{--acc:#65a30d}.a-quiz{--acc:#7c3aed}.a-errores{--acc:#9f1239}.a-descargables{--acc:#475569}
+  .tab{border-left:4px solid var(--acc,#888)}
+  .tab.active{background:var(--acc);border-color:var(--acc);color:#fff}
+  .panel h2{border-bottom:3px solid var(--acc,#888);padding-bottom:8px}
+  .panel h3{color:var(--acc,#888)}
+  /* ===== v7: barra de vistas ===== */
+  .viewbar{border-bottom:1px solid var(--border);background:var(--panel);padding:10px 0}
+  .viewbar .wrap{display:flex;gap:10px;flex-wrap:wrap}
+  .viewbtn{flex:1 1 200px;border:2px solid var(--border);background:var(--panel2);color:var(--text);border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;cursor:pointer;text-align:center}
+  .viewbtn.active{background:var(--gold);border-color:var(--gold);color:#111}
+  .viewbtn small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+  .viewbtn.active small{color:#333}
+  /* ===== v7: tablero Mi página ===== */
+  .dash{padding:18px 0 30px}
+  .dash h2{font-size:24px;margin:0 0 4px}
+  .dash-sub{color:var(--muted);margin:0 0 16px}
+  .dash-sec{margin:22px 0}
+  .dash-sec>h3{font-size:18px;margin:0 0 10px}
+  .dash-date{font-size:12px;color:var(--muted);font-weight:400}
+  .dash-note{color:var(--muted);font-size:13px;margin:8px 0 0}
+  .dash-actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .act-card{border:2px solid var(--acc,#888);border-left-width:6px;background:var(--panel);border-radius:14px;padding:16px 14px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit}
+  .act-card .ic{font-size:30px;line-height:1}
+  .act-card b{display:block;font-size:16px;margin:8px 0 2px}
+  .act-card span{font-size:13px;color:var(--muted)}
+  .act-card:hover{background:var(--panel2)}
+  .key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .key-card{border-radius:12px;padding:12px;border:2px solid var(--acc,#888);background:var(--panel)}
+  .key-card b{display:block;font-size:18px;color:var(--acc,#888)}
+  .key-card span{font-size:12px;color:var(--muted)}
+  .lvl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .lvl-card{border-radius:12px;padding:12px;border:1px solid var(--border);border-left:6px solid var(--acc,#888);background:var(--panel)}
+  .lvl-card b{font-size:15px}
+  .lvl-card .z{font-size:13px;margin-top:4px}
+  .lvl-card .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .lvl-card .t{font-size:12px;color:var(--muted)}
+  /* stepper visual */
+  .steps{display:flex;flex-wrap:wrap;gap:8px}
+  .step{flex:1 1 110px;min-width:105px;background:var(--panel);border:1px solid var(--border);border-top:4px solid var(--acc,#888);border-radius:12px;padding:10px 8px;text-align:center}
+  .step .n{display:inline-block;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--acc,#888);color:#fff;font-weight:800;font-size:15px}
+  .step b{display:block;font-size:13px;margin-top:6px;line-height:1.25}
+  .step span{font-size:11px;color:var(--muted);line-height:1.2;display:block;margin-top:2px}
+  /* tarjetas de hallazgos */
+  .find-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .find-card{background:var(--panel);border:1px solid var(--border);border-left:6px solid var(--acc,#888);border-radius:12px;padding:12px}
+  .find-card b{display:block;font-size:15px}
+  .find-card span{font-size:13px;color:var(--muted)}
+  /* diagramas */
+  .diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .diag-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px}
+  .diag-card h4{font-size:15px;margin:0 0 8px;color:var(--acc,#888)}
+  .diag-card p{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .diag-card svg{width:100%;height:auto;display:block}
+  .mv-row{display:flex;flex-direction:column;gap:0;align-items:stretch}
+  .mv-box{border:2px solid var(--acc,#888);border-radius:12px;padding:12px;text-align:center;background:var(--panel2)}
+  .mv-box b{font-size:16px}
+  .mv-box span{display:block;font-size:12px;color:var(--muted)}
+  .mv-arrow{text-align:center;font-size:22px;color:var(--acc,#888);line-height:1.1}
+  /* cuadrícula de temas en El curso completo */
+  .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:16px 0 6px}
+  .topic-card{border:1px solid var(--border);border-top:5px solid var(--acc,#888);background:var(--panel);border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:var(--text);font-family:inherit}
+  .topic-card b{display:block;font-size:14px;margin:4px 0 2px}
+  .topic-card span{font-size:12px;color:var(--muted)}
+  .topic-card:hover{background:var(--panel2)}
+  .topics-title{font-size:18px;margin:18px 0 0}
+  /* ticker en vivo */
+  .tape-wrap{border-bottom:1px solid var(--border);background:var(--panel)}
+  .tape-note{font-size:11px;color:var(--muted);padding:2px 20px 6px;text-align:right}
 </style>
 </head>
 <body>
-<div class="ticker">
-  <span>XAUUSD <b>3,658.40</b> <span class="up">▲ +2.5%</span></span>
-  <span>XAGUSD <b>43.46</b> <span class="up">▲ +6.0%</span></span>
-  <span>BTCUSD <b>59,677</b> <span class="down">▼ −3.0%</span></span>
-  <span>SPX <b>7,282</b> <span class="up">▲</span></span>
-  <span>DXY <b>104.03</b></span>
-  <span>USD/MXN <b>19.66</b></span>
-  <span class="tick-note">· precios 27 nov 2026</span>
+<div class="tape-wrap">
+  <div id="tapeBox" class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>
+  <div class="tape-note" id="tapeNote">Precios en vivo · TradingView</div>
 </div>
 <header><div class="wrap">
   <div class="head-row">
     <div>
       <h1>Market Maker Method <span>&mdash; Apuntes del curso</span></h1>
-      <p class="sub">Todo el curso en 15 temas numerados, en orden de aprendizaje: qu&eacute; es cada cosa, c&oacute;mo se marca y el ejemplo con imagen. Empieza por el modo de operar, repasa los ejemplos del profesor, usa la receta para analizar y la gr&aacute;fica en vivo para practicar.</p>
+      <p class="sub">Tu tablero visual + todo el curso. Empieza en Mi p&aacute;gina; el detalle est&aacute; en El curso completo.</p>
     </div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar modo claro u oscuro">&#9728; Modo claro</button>
   </div>
@@ -284,48 +356,213 @@
       <span class="chip"><span class="g">~8 años</span> de experiencia · 4 años rentable</span>
     </div>
 </div></header>
+<div class="viewbar"><div class="wrap">
+  <button type="button" class="viewbtn active" data-view="mipagina">🏠 Mi página<small>Todo lo esencial, de un vistazo</small></button>
+  <button type="button" class="viewbtn" data-view="curso">📚 El curso completo<small>Los 15 temas, ejemplos y herramientas</small></button>
+</div></div>
+
+<div id="view-mipagina">
+ <div class="wrap dash">
+  <h2>🏠 Mi página</h2>
+  <p class="dash-sub">Todo lo esencial, de un vistazo. Abre, mira, actúa.</p>
+
+  <div class="dash-actions">
+    <button type="button" class="act-card a-calculadora gopanel" data-goto="calculadora"><span class="ic">🧮</span><b>Calcular lote</b><span>Cuenta, % y SL → tu lote.</span></button>
+    <button type="button" class="act-card a-journal gopanel" data-goto="journal"><span class="ic">📓</span><b>Anotar operación</b><span>Bitácora y tus números.</span></button>
+    <button type="button" class="act-card a-quiz gopanel" data-goto="quiz"><span class="ic">❓</span><b>Quiz rápido</b><span>24 preguntas: ¿ya quedó?</span></button>
+    <button type="button" class="act-card a-grafica gopanel" data-goto="grafica"><span class="ic">📈</span><b>Gráfica en vivo</b><span>Oro, plata, BTC y más.</span></button>
+    <button type="button" class="act-card a-descargables gopanel" data-goto="descargables"><span class="ic">⬇</span><b>Descargables</b><span>Excel, plantilla y receta.</span></button>
+  </div>
+
+  <section class="dash-sec">
+    <h3>🔢 Números clave</h3>
+    <div class="key-grid">
+      <div class="key-card a-fibonacci1"><b>70 · 79 · 100</b><span>Fibo 1 — entradas (azul)</span></div>
+      <div class="key-card a-figuras"><b>SL 0.95 · 1.13</b><span>Fibo 1 — stop (rojo)</span></div>
+      <div class="key-card a-fibonacci2"><b>1.27 · 1.41 · 1.618</b><span>Fibo 2 — 1.27 es el favorito</span></div>
+      <div class="key-card a-divergencia"><b>RSI 70 / 30</b><span>Divergencia — solo figura 3</span></div>
+      <div class="key-card a-riesgo"><b>1.5–2%</b><span>Riesgo por operación</span></div>
+      <div class="key-card a-velas"><b>Máx 35%</b><span>Riesgo total del año</span></div>
+    </div>
+  </section>
+
+  <section class="dash-sec">
+    <h3>🎯 Niveles vigentes <span class="dash-date">· última revisión: jue 26 nov, 18:05</span></h3>
+    <div class="lvl-grid">
+      <div class="lvl-card a-idea"><b>🟢 Oro — largo</b><div class="z">Entrada 3,500–3,512</div><div class="s">Stop debajo de 3,478</div><div class="t">Objetivos 3,574 / 3,623</div></div>
+      <div class="lvl-card a-fibonacci1"><b>🟢 Oro — si rompe</b><div class="z">Arriba de 3,623</div><div class="s">Stop debajo de 3,623</div><div class="t">Solo con confirmación</div></div>
+      <div class="lvl-card a-figuras"><b>🔴 Oro — corto</b><div class="z">Rechazo fallido 3,619–3,623</div><div class="s">Stop arriba de 3,690</div><div class="t">Objetivos 3,512 / 3,472</div></div>
+      <div class="lvl-card a-velas"><b>₿ BTC — esperar</b><div class="z">Retesteo 58,000–57,062</div><div class="s">Invalidación &lt; 56,750</div><div class="t">Resistencia 61,271</div></div>
+      <div class="lvl-card a-fibonacci2"><b>📈 SPX — magnet</b><div class="z">7,300 es el imán</div><div class="s">Muro de calls 7,277.5</div><div class="t">Puts 7,060.2</div></div>
+      <div class="lvl-card a-fundamental"><b>¥ USD/JPY — ojo</b><div class="z">Arriba de 160</div><div class="s">El gobierno interviene</div><div class="t">Zona 159.29 en 1D</div></div>
+      <div class="lvl-card a-exness"><b>🇲🇽 USD/MXN — aviso</b><div class="z">Daniel avisó 19.70</div><div class="s">“Les dije que iba a estallar”</div><div class="t">—</div></div>
+    </div>
+    <p class="dash-note">Postura de la última revisión: <b>NO ENTRAR</b> sin confirmación. El detalle está en la pestaña Niveles.</p>
+  </section>
+
+  <section class="dash-sec">
+    <h3>🧭 Así opera Dani</h3>
+    <div class="steps">
+      <div class="step a-fundamental"><span class="n">1</span><b>Dirección mensual</b><span>Máximos y mínimos</span></div>
+      <div class="step a-fractalidad"><span class="n">2</span><b>Zonas en 4h</b><span>Tu rango operativo</span></div>
+      <div class="step a-idea"><span class="n">3</span><b>PRZ</b><span>Zona de fuerza</span></div>
+      <div class="step a-figuras"><span class="n">4</span><b>Figura M / W</b><span>M vende · W compra</span></div>
+      <div class="step a-fibonacci1"><span class="n">5</span><b>Fibonacci</b><span>Fibo 1 o Fibo 2</span></div>
+      <div class="step a-velas"><span class="n">6</span><b>Cierre de vela</b><span>La vela confirma</span></div>
+      <div class="step a-confirmaciones"><span class="n">7</span><b>Traslape</b><span>O manipulación</span></div>
+      <div class="step a-riesgo"><span class="n">8</span><b>Tabla de riesgo</b><span>Tu lote exacto</span></div>
+      <div class="step a-bitacora"><span class="n">9</span><b>Bitácora</b><span>Anótalo todo</span></div>
+      <div class="step a-reglas"><span class="n">10</span><b>Breakeven</b><span>Y no tocar nada</span></div>
+    </div>
+  </section>
+
+  <section class="dash-sec">
+    <h3>💡 Lo que encontramos</h3>
+    <div class="find-grid">
+      <div class="find-card a-idea"><b>🎯 PRZ primero</b><span>Sin zona, no hay operación.</span></div>
+      <div class="find-card a-figuras"><b>🔀 M vende, W compra</b><span>Nunca al revés.</span></div>
+      <div class="find-card a-fibonacci1"><b>📐 Fibo solo con figura</b><span>Sin figura, el Fibo no vale.</span></div>
+      <div class="find-card a-velas"><b>🕯️ Esperar el cierre</b><span>La vela confirma, no el toque.</span></div>
+      <div class="find-card a-confirmaciones"><b>✅ 2–3 confirmaciones</b><span>5–6 son demasiadas.</span></div>
+      <div class="find-card a-reglas"><b>📅 Diciembre no se opera</b><span>Ni enero, casi nada.</span></div>
+    </div>
+  </section>
+
+  <section class="dash-sec">
+    <h3>📐 Los diagramas</h3>
+    <div class="diag-grid">
+      <div class="diag-card a-idea"><h4>El ciclo Market Maker</h4>
+        <svg viewBox="0 0 360 230" role="img" aria-label="Ciclo M A W W W M">
+          <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#16a34a"/></marker></defs>
+          <ellipse cx="180" cy="115" rx="140" ry="82" fill="none" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+          <g font-family="inherit" font-weight="800" text-anchor="middle">
+            <circle cx="180" cy="33" r="24" fill="#16a34a"/><text x="180" y="40" fill="#fff" font-size="18">M</text>
+            <circle cx="300" cy="80" r="24" fill="#0284c7"/><text x="300" y="87" fill="#fff" font-size="18">A</text>
+            <circle cx="300" cy="155" r="24" fill="#2563eb"/><text x="300" y="162" fill="#fff" font-size="18">W</text>
+            <circle cx="180" cy="197" r="24" fill="#7c3aed"/><text x="180" y="204" fill="#fff" font-size="18">W</text>
+            <circle cx="60" cy="155" r="24" fill="#db2777"/><text x="60" y="162" fill="#fff" font-size="18">W</text>
+            <circle cx="60" cy="80" r="24" fill="#dc2626"/><text x="60" y="87" fill="#fff" font-size="18">M</text>
+          </g>
+        </svg>
+        <p>El ciclo se repite: M → A → W → W → W → M. El mercado hace lo mismo en todos los tiempos.</p>
+      </div>
+      <div class="diag-card a-figuras"><h4>Figura M = venta · Figura W = compra</h4>
+        <svg viewBox="0 0 200 130" role="img" aria-label="Esquema M y W">
+          <rect x="8" y="12" width="184" height="22" fill="#dc2626" opacity="0.18"/>
+          <text x="100" y="27" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="700">zona de reversión</text>
+          <polyline points="12,118 48,38 76,82 104,38 132,82 168,118" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="8" y1="82" x2="192" y2="82" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="100" y="98" text-anchor="middle" font-size="11" fill="#888">cuello</text>
+          <text x="100" y="14" text-anchor="middle" font-size="12" font-weight="800" fill="#dc2626"></text>
+        </svg>
+        <svg viewBox="0 0 200 130" role="img" aria-label="Esquema W">
+          <polyline points="12,12 48,92 76,48 104,92 132,48 168,12" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="8" y1="48" x2="192" y2="48" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="100" y="38" text-anchor="middle" font-size="11" fill="#888">cuello</text>
+          <rect x="8" y="96" width="184" height="22" fill="#16a34a" opacity="0.18"/>
+          <text x="100" y="111" text-anchor="middle" font-size="11" fill="#16a34a" font-weight="700">zona de reversión</text>
+        </svg>
+        <p>La M va <b>debajo</b> de la zona (venta). La W va <b>encima</b> de la zona (compra). El cuello nunca se pasa.</p>
+      </div>
+      <div class="diag-card a-fundamental"><h4>Mensual da la dirección · 4h da la entrada</h4>
+        <svg viewBox="0 0 320 180" role="img" aria-label="El mensual da la dirección, el 4h da la entrada">
+          <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/></marker></defs>
+          <rect x="20" y="8" width="280" height="58" rx="12" fill="var(--panel2)" stroke="#b45309" stroke-width="2.5"/>
+          <text x="160" y="32" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">MENSUAL</text>
+          <text x="160" y="54" text-anchor="middle" font-size="12" fill="var(--muted)">Dirección: ¿para dónde va?</text>
+          <line x1="160" y1="72" x2="160" y2="100" stroke="#0284c7" stroke-width="3" marker-end="url(#ah2)"/>
+          <rect x="20" y="106" width="280" height="58" rx="12" fill="var(--panel2)" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="160" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="#0284c7">4h</text>
+          <text x="160" y="152" text-anchor="middle" font-size="12" fill="var(--muted)">La entrada: zonas, figura y Fibonacci</text>
+        </svg>
+        <p>Nunca solo 4h: sin la dirección del mensual, operas a ciegas. Se analiza en 10–15 minutos y no se entra de inmediato.</p>
+      </div>
+    </div>
+  </section>
+  <p class="dash-note">Todo el detalle, tema por tema, está en <b>El curso completo</b> →</p>
+ </div>
+</div>
+<div id="view-curso" hidden><div class="wrap">
+<h3 class="topics-title">📚 Temas del curso — toca uno para ver el detalle</h3>
+<div class="topics-grid">
+  <button type="button" class="topic-card a-modo gopanel" data-goto="modo">▶<b>Modo de operar</b><span>Los 11 pasos, en orden.</span></button>
+  <button type="button" class="topic-card a-fractalidad gopanel" data-goto="fractalidad">1<b>Fractalidad</b><span>Dónde estás en el mercado.</span></button>
+  <button type="button" class="topic-card a-idea gopanel" data-goto="idea">2<b>PRZ</b><span>La zona de fuerza.</span></button>
+  <button type="button" class="topic-card a-figuras gopanel" data-goto="figuras">3<b>Figuras M / W</b><span>M vende, W compra.</span></button>
+  <button type="button" class="topic-card a-fibonacci1 gopanel" data-goto="fibonacci1">4<b>Fibonacci 1</b><span>70·79·100, SL 0.95·1.13.</span></button>
+  <button type="button" class="topic-card a-fibonacci2 gopanel" data-goto="fibonacci2">5<b>Fibonacci 2</b><span>1.27·1.41·1.618.</span></button>
+  <button type="button" class="topic-card a-divergencia gopanel" data-goto="divergencia">6<b>Divergencia</b><span>RSI 70/30, solo figura 3.</span></button>
+  <button type="button" class="topic-card a-velas gopanel" data-goto="velas">7<b>Velas</b><span>Spike, envolvente, agotamiento.</span></button>
+  <button type="button" class="topic-card a-confirmaciones gopanel" data-goto="confirmaciones">8<b>Confirmaciones</b><span>Traslape + manipulación.</span></button>
+  <button type="button" class="topic-card a-riesgo gopanel" data-goto="riesgo">9<b>Riesgo</b><span>1.5–2% por op, máx 35%.</span></button>
+  <button type="button" class="topic-card a-bitacora gopanel" data-goto="bitacora">10<b>Bitácora</b><span>Tu plan del año.</span></button>
+  <button type="button" class="topic-card a-fundamental gopanel" data-goto="fundamental">11<b>Fundamental</b><span>Las noticias no se operan.</span></button>
+  <button type="button" class="topic-card a-volumen gopanel" data-goto="volumen">12<b>Volumen / VWAP</b><span>El precio justo.</span></button>
+  <button type="button" class="topic-card a-exness gopanel" data-goto="exness">13<b>Exness</b><span>Tu broker, cuenta Pro.</span></button>
+  <button type="button" class="topic-card a-copy gopanel" data-goto="copy">14<b>Copy VexPro</b><span>Lote fijo, no porcentaje.</span></button>
+  <button type="button" class="topic-card a-reglas gopanel" data-goto="reglas">15<b>Reglas de oro</b><span>Lo que no se hace.</span></button>
+  <button type="button" class="topic-card a-ejemplos gopanel" data-goto="ejemplos">🎓<b>Ejemplos del profesor</b><span>4 operaciones reales.</span></button>
+  <button type="button" class="topic-card a-grafica gopanel" data-goto="grafica">📈<b>Gráfica en vivo</b><span>Practica con VWAP y RSI.</span></button>
+  <button type="button" class="topic-card a-niveles gopanel" data-goto="niveles">🎯<b>Niveles vigentes</b><span>Zonas del grupo.</span></button>
+  <button type="button" class="topic-card a-quiz gopanel" data-goto="quiz">❓<b>Quiz</b><span>24 preguntas.</span></button>
+</div>
+</div>
 <div class="searchbar"><div class="wrap">
   <input type="search" id="search" placeholder="Buscar en todo el curso&hellip; (ej. Fibonacci, PRZ, riesgo, Exness)" aria-label="Buscar en el curso">
   <button type="button" id="searchClear" aria-label="Limpiar b&uacute;squeda">&times;</button>
   <div id="searchMeta"></div>
 </div></div>
 <nav class="tabbar" aria-label="Secciones"><div class="wrap">
-<button type="button" class="tab" data-target="modo" data-search="Modo de operar pasos operar practica receta">▶ Modo de operar</button>
-  <button type="button" class="tab" data-target="fractalidad" data-search="Fractalidad Estructura Fractalidad y estructura">Tema 1 · Fractalidad</button>
-  <button type="button" class="tab" data-target="idea" data-search="PRZ Zonas La idea central: PRZ">Tema 2 · PRZ</button>
-  <button type="button" class="tab" data-target="figuras" data-search="Figuras M/W PRZ Figuras M y W">Tema 3 · Figuras M/W</button>
-  <button type="button" class="tab" data-target="fibonacci1" data-search="Fibonacci Fibo 1 Fibonacci 1 entradas 70 79 100 SL 0.95 1.13">Tema 4 · Fibonacci 1</button>
-  <button type="button" class="tab" data-target="fibonacci2" data-search="Fibonacci Fibo 2 Fibonacci 2 extension manipulacion 1.27 1.41 1.618">Tema 5 · Fibonacci 2</button>
-  <button type="button" class="tab" data-target="divergencia" data-search="Divergencia RSI Divergencia (RSI)">Tema 6 · Divergencia</button>
-  <button type="button" class="tab" data-target="velas" data-search="Velas Spike Engulfing Configuraciones de vela">Tema 7 · Velas</button>
-  <button type="button" class="tab" data-target="confirmaciones" data-search="Traslape Manipulación Psicología Confirmaciones: traslape, manipulación, psicología">Tema 8 · Confirmaciones</button>
-  <button type="button" class="tab" data-target="riesgo" data-search="Riesgo Lotaje SL/TP Gestión de riesgo">Tema 9 · Riesgo</button>
-  <button type="button" class="tab" data-target="bitacora" data-search="Bitácora Plan del año Bitácora y plan del año">Tema 10 · Bitácora</button>
-  <button type="button" class="tab" data-target="fundamental" data-search="Fundamental Noticias Análisis fundamental">Tema 11 · Fundamental</button>
-  <button type="button" class="tab" data-target="volumen" data-search="Volumen VWAP Jorge Asbel Volumen y VWAP (Jorge Asbel)">Tema 12 · Volumen/VWAP</button>
-  <button type="button" class="tab" data-target="exness" data-search="Exness Broker Broker Exness">Tema 13 · Exness</button>
-  <button type="button" class="tab" data-target="copy" data-search="Copy VexPro Copy trading VexPro">Tema 14 · Copy</button>
-  <button type="button" class="tab" data-target="reglas" data-search="Reglas Errores Reglas de oro / errores que cuestan">Tema 15 · Reglas de oro</button>
-  <button type="button" class="tab" data-target="ejemplos" data-search="Ejemplos profesor receta completa divergencia VWAP 5600 caida 4702 pips">Ejemplos del profesor</button>
-  <button type="button" class="tab" data-target="curso" data-search="Curso Resumen El curso en una línea">El curso</button>
-  <button type="button" class="tab" data-target="indice" data-search="Lecciones Índice Índice de lecciones">Lecciones</button>
-  <button type="button" class="tab special" data-target="receta" data-search="receta checklist pasos operar practica">★ La receta</button>
-  <button type="button" class="tab special" data-target="grafica" data-search="grafica tradingview exness terminal en vivo xauusd oro btc chart vela">◉ Gráfica en vivo</button>
-  <button type="button" class="tab special" data-target="galeria" data-search="galeria capturas imagenes fotos graficos">▦ Galería</button>
-  <button type="button" class="tab" data-target="calculadora" data-search="calculadora lotaje riesgo lote cent pips cuenta">▤ Calculadora</button>
-  <button type="button" class="tab" data-target="journal" data-search="bitacora anotar operaciones journal estadisticas efectividad pips">✎ Mi bitácora</button>
-  <button type="button" class="tab" data-target="niveles" data-search="niveles grupo watchlist oro btc spx usdjpy usdmxn zonas">◎ Niveles del grupo</button>
-  <button type="button" class="tab" data-target="quiz" data-search="quiz preguntas examen repaso test">? Quiz</button>
-  <button type="button" class="tab" data-target="errores" data-search="errores no hagas esto equivocaciones perder">✕ No hagas esto</button>
-  <button type="button" class="tab" data-target="descargables" data-search="descargar excel pdf bitacora receta tabla lotaje archivos">⇩ Descargables</button>
+<button type="button" class="tab a-modo" data-target="modo" data-search="Modo de operar pasos operar practica receta">▶ Modo de operar</button>
+  <button type="button" class="tab a-fractalidad" data-target="fractalidad" data-search="Fractalidad Estructura Fractalidad y estructura">Tema 1 · Fractalidad</button>
+  <button type="button" class="tab a-idea" data-target="idea" data-search="PRZ Zonas La idea central: PRZ">Tema 2 · PRZ</button>
+  <button type="button" class="tab a-figuras" data-target="figuras" data-search="Figuras M/W PRZ Figuras M y W">Tema 3 · Figuras M/W</button>
+  <button type="button" class="tab a-fibonacci1" data-target="fibonacci1" data-search="Fibonacci Fibo 1 Fibonacci 1 entradas 70 79 100 SL 0.95 1.13">Tema 4 · Fibonacci 1</button>
+  <button type="button" class="tab a-fibonacci2" data-target="fibonacci2" data-search="Fibonacci Fibo 2 Fibonacci 2 extension manipulacion 1.27 1.41 1.618">Tema 5 · Fibonacci 2</button>
+  <button type="button" class="tab a-divergencia" data-target="divergencia" data-search="Divergencia RSI Divergencia (RSI)">Tema 6 · Divergencia</button>
+  <button type="button" class="tab a-velas" data-target="velas" data-search="Velas Spike Engulfing Configuraciones de vela">Tema 7 · Velas</button>
+  <button type="button" class="tab a-confirmaciones" data-target="confirmaciones" data-search="Traslape Manipulación Psicología Confirmaciones: traslape, manipulación, psicología">Tema 8 · Confirmaciones</button>
+  <button type="button" class="tab a-riesgo" data-target="riesgo" data-search="Riesgo Lotaje SL/TP Gestión de riesgo">Tema 9 · Riesgo</button>
+  <button type="button" class="tab a-bitacora" data-target="bitacora" data-search="Bitácora Plan del año Bitácora y plan del año">Tema 10 · Bitácora</button>
+  <button type="button" class="tab a-fundamental" data-target="fundamental" data-search="Fundamental Noticias Análisis fundamental">Tema 11 · Fundamental</button>
+  <button type="button" class="tab a-volumen" data-target="volumen" data-search="Volumen VWAP Jorge Asbel Volumen y VWAP (Jorge Asbel)">Tema 12 · Volumen/VWAP</button>
+  <button type="button" class="tab a-exness" data-target="exness" data-search="Exness Broker Broker Exness">Tema 13 · Exness</button>
+  <button type="button" class="tab a-copy" data-target="copy" data-search="Copy VexPro Copy trading VexPro">Tema 14 · Copy</button>
+  <button type="button" class="tab a-reglas" data-target="reglas" data-search="Reglas Errores Reglas de oro / errores que cuestan">Tema 15 · Reglas de oro</button>
+  <button type="button" class="tab a-ejemplos" data-target="ejemplos" data-search="Ejemplos profesor receta completa divergencia VWAP 5600 caida 4702 pips">Ejemplos del profesor</button>
+  <button type="button" class="tab a-curso" data-target="curso" data-search="Curso Resumen El curso en una línea">El curso</button>
+  <button type="button" class="tab a-indice" data-target="indice" data-search="Lecciones Índice Índice de lecciones">Lecciones</button>
+  <button type="button" class="tab special a-receta" data-target="receta" data-search="receta checklist pasos operar practica">★ La receta</button>
+  <button type="button" class="tab special a-grafica" data-target="grafica" data-search="grafica tradingview exness terminal en vivo xauusd oro btc chart vela">◉ Gráfica en vivo</button>
+  <button type="button" class="tab special a-galeria" data-target="galeria" data-search="galeria capturas imagenes fotos graficos">▦ Galería</button>
+  <button type="button" class="tab a-calculadora" data-target="calculadora" data-search="calculadora lotaje riesgo lote cent pips cuenta">▤ Calculadora</button>
+  <button type="button" class="tab a-journal" data-target="journal" data-search="bitacora anotar operaciones journal estadisticas efectividad pips">✎ Mi bitácora</button>
+  <button type="button" class="tab a-niveles" data-target="niveles" data-search="niveles grupo watchlist oro btc spx usdjpy usdmxn zonas">◎ Niveles del grupo</button>
+  <button type="button" class="tab a-quiz" data-target="quiz" data-search="quiz preguntas examen repaso test">? Quiz</button>
+  <button type="button" class="tab a-errores" data-target="errores" data-search="errores no hagas esto equivocaciones perder">✕ No hagas esto</button>
+  <button type="button" class="tab a-descargables" data-target="descargables" data-search="descargar excel pdf bitacora receta tabla lotaje archivos">⇩ Descargables</button>
 </div></nav>
 <main><div class="wrap">
   <div class="noresults" id="noresults">Sin coincidencias. Prueba con otra palabra: PRZ, Fibonacci, riesgo, Exness, VWAP&hellip;</div>
-<div class="panel" id="panel-modo" data-panel="modo" data-search="Modo de operar pasos operar practica receta">
+<div class="panel a-modo" id="panel-modo" data-panel="modo" data-search="Modo de operar pasos operar practica receta">
 <section id="modo">
   <h2><span class="n">▶</span> Modo de operar — paso a paso</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Modo de operar">Modo de operar</button><button type="button" class="tagchip" data-tag="Pasos">Pasos</button></div>
   <p>El procedimiento completo, en orden. <b>TradingView para analizar, Exness para operar.</b> Si un paso no se cumple, no hay operación: se espera.</p>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="ejemplos">→ Ejemplos del profesor</button><button type="button" class="tab jump" data-target="receta">→ La receta: checklist</button><button type="button" class="tab jump" data-target="grafica">→ Gráfica en vivo</button></div>
+<div class="steps" style="margin:14px 0 6px">
+  <div class="step a-fundamental"><span class="n">1</span><b>Zonas mensuales</b><span>Extremos históricos</span></div>
+  <div class="step a-fractalidad"><span class="n">2</span><b>Baja a 4h</b><span>Tu rango</span></div>
+  <div class="step a-idea"><span class="n">3</span><b>PRZ</b><span>Zona de fuerza</span></div>
+  <div class="step a-figuras"><span class="n">4</span><b>Figura M / W</b><span>Anticipa</span></div>
+  <div class="step a-fibonacci1"><span class="n">5</span><b>Fibonacci</b><span>70·79·100</span></div>
+  <div class="step a-velas"><span class="n">6</span><b>Cierre de vela</b><span>Confirmación</span></div>
+  <div class="step a-confirmaciones"><span class="n">7</span><b>Traslape</b><span>2–3 confirman</span></div>
+  <div class="step a-riesgo"><span class="n">8</span><b>Tabla de riesgo</b><span>Tu lote</span></div>
+  <div class="step a-bitacora"><span class="n">9</span><b>Bitácora</b><span>Anótalo</span></div>
+  <div class="step a-reglas"><span class="n">10</span><b>Breakeven</b><span>Protege</span></div>
+  <div class="step a-reglas"><span class="n">11</span><b>No cerrar manual</b><span>Solo SL / TP / BE</span></div>
+</div>
+
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-ejemplos" data-target="ejemplos">→ Ejemplos del profesor</button><button type="button" class="tab jump a-receta" data-target="receta">→ La receta: checklist</button><button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button></div>
   <ol class="steps">
     <li><span class="k">1</span><div><b>Zonas mensuales.</b> En TradingView, empieza en el mensual: marca máximos y mínimos históricos y las zonas de reversión (PRZ) donde el precio hizo movimientos fuertes. Solo importan los extremos.
   <figure>
@@ -392,7 +629,7 @@
 <details class="detalle"><summary><span class="d-arrow">▸</span>Detalle completo · CLASE 6 — Uso del MetaTrader (09:02)</summary><div class="detalle-body"><ul><li><b>MetaTrader 5</b> es la app para <b>ejecutar órdenes</b> (la más actualizada y la que más usan los brokers).</li><li>Cuenta demo: Ajustes → Nueva cuenta → <b>MetaQuotes LTD</b> → "cuenta demo" → elegir capital (lista: 3,000 / 5,000 / 10,000 / 25,000 / <b>50,000</b> / 100,000 / 500,000 / 1,000,000 / 5,000,000 USD; él usa $50,000 ficticios) → registrar → iniciar.</li><li>Agregar símbolos: buscar y seleccionar (ej. USDJPY, XAUUSD).</li><li>Entrar órdenes: tocar el activo → "Trade" → elegir <b>lotaje con cuidado</b> (2 lotes, 0.01 microlote, 0.1 minilote) para no poner lotes más grandes de lo debido → SL y TP.</li><li>Compra a mercado en oro: presionar "Compra" y la orden queda ejecutada (sin SL/TP al inicio).</li><li>Modificar en el gráfico: tocar la línea punteada de la orden → "Gráfico" → elegir stop loss o take profit y <b>arrastrar la línea</b>; la línea muestra el dinero en riesgo/ganancia.</li><li>Ejemplo: compra en oro con <b>5 lotes = $50 por pip</b>; SL de 100 pips (1,000 puntos) = <b>$5,000</b> de pérdida. TP de ejemplo: $30,000 de ganancia.</li><li>Cerrar: tocar la orden → cerrar posición → cerrar (ejemplo: cerró una pérdida de $1,900).</li><li>Vincular cuenta de broker: Ajustes → Nueva cuenta → escribir <b>Exness</b> → elegir <b>Exness Technologies LTD</b> → poner servidor, login (número de cuenta) y contraseña → entrar.</li></ul></div></details>
 </section>
 </div>
-<div class="panel" id="panel-fractalidad" data-panel="fractalidad" data-search="Fractalidad Estructura Fractalidad y estructura">
+<div class="panel a-fractalidad" id="panel-fractalidad" data-panel="fractalidad" data-search="Fractalidad Estructura Fractalidad y estructura">
 <section id="fractalidad">
   <h2><span class="n">T1</span> Fractalidad y estructura</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fractalidad">Fractalidad</button><button type="button" class="tagchip" data-tag="Estructura">Estructura</button></div>
   <p>El mercado se repite en todos los timeframes. Solo tiene tres direcciones: <b>alcista, acumulación (lateral) y bajista</b>. Los profesionales hablan de <b>direccionalidad</b>, no de “tendencia”.</p>
@@ -435,10 +672,10 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-idea" data-panel="idea" data-search="PRZ Zonas La idea central: PRZ">
+<div class="panel a-idea" id="panel-idea" data-panel="idea" data-search="PRZ Zonas La idea central: PRZ">
 <section id="idea">
   <h2><span class="n">T2</span> La idea central: PRZ</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="PRZ">PRZ</button><button type="button" class="tagchip" data-tag="Zonas">Zonas</button></div>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="figuras">→ Figuras M / W</button><button type="button" class="tab jump" data-target="fibonacci1">→ Fibonacci 1: de dónde a dónde</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-figuras" data-target="figuras">→ Figuras M / W</button><button type="button" class="tab jump a-fibonacci1" data-target="fibonacci1">→ Fibonacci 1: de dónde a dónde</button></div>
   <p><b>PRZ = zona de reversión.</b> Es la zona donde el precio se movió con mucha fuerza. No es un nivel exacto ni una línea: es una <b>zona</b>. Se marca en temporalidad alta (mensual → 4h) y se opera solo ahí.</p>
   <ul>
     <li><span class="buy">COMPRAR</span> cuando está barato (en mínimos, en zona de reversión de abajo).</li>
@@ -477,10 +714,10 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-figuras" data-panel="figuras" data-search="Figuras M/W PRZ Figuras M y W">
+<div class="panel a-figuras" id="panel-figuras" data-panel="figuras" data-search="Figuras M/W PRZ Figuras M y W">
 <section id="figuras">
   <h2><span class="n">T3</span> Figuras M y W</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Figuras M/W">Figuras M/W</button><button type="button" class="tagchip" data-tag="PRZ">PRZ</button></div>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="idea">→ PRZ: la zona</button><button type="button" class="tab jump" data-target="fibonacci1">→ Fibonacci 1: entradas y SL</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-idea" data-target="idea">→ PRZ: la zona</button><button type="button" class="tab jump a-fibonacci1" data-target="fibonacci1">→ Fibonacci 1: entradas y SL</button></div>
   <p>Hay <b>6 figuras: 3 M y 3 W</b>. <span class="sell">M = venta</span>, <span class="buy">W = compra</span>. <b>No son dobles techos ni dobles pisos.</b></p>
   <ul>
     <li><b>Regla del cuello:</b> el cuello de la W nunca va debajo de la zona de reversión; el cuello de la M nunca va arriba. Excepción: en la M de codo derecho más alto, solo el codo puede pasar arriba.</li>
@@ -543,15 +780,15 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-fibonacci1" data-panel="fibonacci1" data-search="Fibonacci Fibo 1 Fibonacci 1 entradas 70 79 100 SL 0.95 1.13">
+<div class="panel a-fibonacci1" id="panel-fibonacci1" data-panel="fibonacci1" data-search="Fibonacci Fibo 1 Fibonacci 1 entradas 70 79 100 SL 0.95 1.13">
 <section id="fibonacci1">
   <h2><span class="n">T4</span> Fibonacci 1 — entradas 70 · 79 · 100%</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 1">Fibo 1</button></div>
   <p><b>El Fibonacci NO se usa de forma tradicional para medir un retroceso: se usa para encontrar la entrada directamente desde una figura en una posible zona de reversión.</b> Fibo 1 y Fibo 2 solo se usan con figuras, nunca solos. <b>Sí o sí, en zona de reversión.</b></p>
   <div class="jump-row" role="group" aria-label="Ir a">
-    <button type="button" class="tab jump" data-target="figuras">→ Figuras M / W</button>
-    <button type="button" class="tab jump" data-target="divergencia">→ Divergencia (solo con Fibo 2)</button>
-    <button type="button" class="tab jump" data-target="receta">→ La receta: checklist</button>
-    <button type="button" class="tab jump" data-target="grafica">→ Gráfica en vivo</button>
+    <button type="button" class="tab jump a-figuras" data-target="figuras">→ Figuras M / W</button>
+    <button type="button" class="tab jump a-divergencia" data-target="divergencia">→ Divergencia (solo con Fibo 2)</button>
+    <button type="button" class="tab jump a-receta" data-target="receta">→ La receta: checklist</button>
+    <button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button>
   </div>
   <h3 style="margin:12px 0 6px;font-size:16px">Fibo 1 — paso a paso</h3>
   <div class="fibo-duo">
@@ -703,11 +940,11 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-fibonacci2" data-panel="fibonacci2" data-search="Fibonacci Fibo 2 Fibonacci 2 extension manipulacion 1.27 1.41 1.618">
+<div class="panel a-fibonacci2" id="panel-fibonacci2" data-panel="fibonacci2" data-search="Fibonacci Fibo 2 Fibonacci 2 extension manipulacion 1.27 1.41 1.618">
 <section id="fibonacci2">
   <h2><span class="n">T5</span> Fibonacci 2 — extensión / manipulación</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 2">Fibo 2</button></div>
   <p>El fibo de la trampa: busca la extensión del movimiento y la caza de stops. <b>Solo con las terceras figuras</b> (M de codo derecho más alto, W de codo derecho más bajo), en zonas de reversión. Se traza igual que el Fibo 1 y se usa igual: los niveles son una <b>zona de ejecución</b>, no líneas exactas.</p>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="figuras">→ Figuras M / W</button><button type="button" class="tab jump" data-target="divergencia">→ Divergencia (solo con Fibo 2)</button><button type="button" class="tab jump" data-target="receta">→ La receta: checklist</button><button type="button" class="tab jump" data-target="grafica">→ Gráfica en vivo</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-figuras" data-target="figuras">→ Figuras M / W</button><button type="button" class="tab jump a-divergencia" data-target="divergencia">→ Divergencia (solo con Fibo 2)</button><button type="button" class="tab jump a-receta" data-target="receta">→ La receta: checklist</button><button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button></div>
 <h3 style="margin:12px 0 6px;font-size:16px">Fibo 2 — extensión / manipulación</h3>
   <p>El fibo de la trampa: busca la extensión del movimiento y la caza de stops. <b>Solo con las terceras figuras</b> (M de codo derecho más alto, W de codo derecho más bajo), en zonas de reversión.</p>
   <ol class="steps">
@@ -801,10 +1038,10 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-divergencia" data-panel="divergencia" data-search="Divergencia RSI Divergencia (RSI)">
+<div class="panel a-divergencia" id="panel-divergencia" data-panel="divergencia" data-search="Divergencia RSI Divergencia (RSI)">
 <section id="divergencia">
   <h2><span class="n">T6</span> Divergencia (RSI)</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Divergencia">Divergencia</button><button type="button" class="tagchip" data-tag="RSI">RSI</button></div>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="fibonacci2">→ Fibonacci 2: 1.27 · 1.41 · 1.618</button><button type="button" class="tab jump" data-target="grafica">→ Gráfica en vivo</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-fibonacci2" data-target="fibonacci2">→ Fibonacci 2: 1.27 · 1.41 · 1.618</button><button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button></div>
   <ul>
     <li>La divergencia se usa <b>SOLO en la figura #3</b> (figuras de extensión, Fibo 2).</li>
     <li>Indicador: <b>RSI (índice de fuerza relativa)</b>, 14 periodos. Solo se miran las líneas <span class="mono">70</span> y <span class="mono">30</span>.</li>
@@ -833,7 +1070,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-velas" data-panel="velas" data-search="Velas Spike Engulfing Configuraciones de vela">
+<div class="panel a-velas" id="panel-velas" data-panel="velas" data-search="Velas Spike Engulfing Configuraciones de vela">
 <section id="velas">
   <h2><span class="n">T7</span> Configuraciones de vela</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Velas">Velas</button><button type="button" class="tagchip" data-tag="Spike">Spike</button><button type="button" class="tagchip" data-tag="Engulfing">Engulfing</button></div>
   <p>Solo se usan <b>2–3 configuraciones</b>: spike, engulfing y agotamiento. La regla más importante: <b>esperar el cierre de la vela</b>.</p>
@@ -876,7 +1113,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-confirmaciones" data-panel="confirmaciones" data-search="Traslape Manipulación Psicología Confirmaciones: traslape, manipulación, psicología">
+<div class="panel a-confirmaciones" id="panel-confirmaciones" data-panel="confirmaciones" data-search="Traslape Manipulación Psicología Confirmaciones: traslape, manipulación, psicología">
 <section id="confirmaciones">
   <h2><span class="n">T8</span> Confirmaciones: traslape, manipulación, psicología</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Traslape">Traslape</button><button type="button" class="tagchip" data-tag="Manipulación">Manipulación</button><button type="button" class="tagchip" data-tag="Psicología">Psicología</button></div>
   <h3 style="margin:12px 0 6px;font-size:16px">Traslape de sesiones</h3>
@@ -936,7 +1173,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-riesgo" data-panel="riesgo" data-search="Riesgo Lotaje SL/TP Gestión de riesgo">
+<div class="panel a-riesgo" id="panel-riesgo" data-panel="riesgo" data-search="Riesgo Lotaje SL/TP Gestión de riesgo">
 <section id="riesgo">
   <h2><span class="n">T9</span> Gestión de riesgo</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Riesgo">Riesgo</button><button type="button" class="tagchip" data-tag="Lotaje">Lotaje</button><button type="button" class="tagchip" data-tag="SL/TP">SL/TP</button></div>
   <p>La gestión de riesgo lo es todo: capital, días, operaciones, rentabilidad y % por operación. <b>Si perder el % te afecta, el % es demasiado alto: bájalo.</b></p>
@@ -1001,7 +1238,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-bitacora" data-panel="bitacora" data-search="Bitácora Plan del año Bitácora y plan del año">
+<div class="panel a-bitacora" id="panel-bitacora" data-panel="bitacora" data-search="Bitácora Plan del año Bitácora y plan del año">
 <section id="bitacora">
   <h2><span class="n">T10</span> Bitácora y plan del año</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Bitácora">Bitácora</button><button type="button" class="tagchip" data-tag="Plan del año">Plan del año</button></div>
   <ul>
@@ -1045,7 +1282,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-fundamental" data-panel="fundamental" data-search="Fundamental Noticias Análisis fundamental">
+<div class="panel a-fundamental" id="panel-fundamental" data-panel="fundamental" data-search="Fundamental Noticias Análisis fundamental">
 <section id="fundamental">
   <h2><span class="n">T11</span> Análisis fundamental</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fundamental">Fundamental</button><button type="button" class="tagchip" data-tag="Noticias">Noticias</button></div>
   <p><b>“El análisis fundamental acelera un correcto análisis técnico.”</b> Guillermo <b>NO opera la noticia</b>.</p>
@@ -1074,7 +1311,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-volumen" data-panel="volumen" data-search="Volumen VWAP Jorge Asbel Volumen y VWAP (Jorge Asbel)">
+<div class="panel a-volumen" id="panel-volumen" data-panel="volumen" data-search="Volumen VWAP Jorge Asbel Volumen y VWAP (Jorge Asbel)">
 <section id="volumen">
   <h2><span class="n">T12</span> Volumen y VWAP (Jorge Asbel)</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Volumen">Volumen</button><button type="button" class="tagchip" data-tag="VWAP">VWAP</button><button type="button" class="tagchip" data-tag="Jorge Asbel">Jorge Asbel</button></div>
   <p>Jorge Asbel, 14–15 años en <b>mercados regulados</b> (acciones, futuros). Sus clases enseñan a leer el mercado por profundidad, no por gráficos.</p>
@@ -1117,7 +1354,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-exness" data-panel="exness" data-search="Exness Broker Broker Exness">
+<div class="panel a-exness" id="panel-exness" data-panel="exness" data-search="Exness Broker Broker Exness">
 <section id="exness">
   <h2><span class="n">T13</span> Broker Exness</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Exness">Exness</button><button type="button" class="tagchip" data-tag="Broker">Broker</button></div>
   <p>El broker del curso. José García, responsable de Exness en México, dio la clase especial con Daniel.</p>
@@ -1169,7 +1406,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-copy" data-panel="copy" data-search="Copy VexPro Copy trading VexPro">
+<div class="panel a-copy" id="panel-copy" data-panel="copy" data-search="Copy VexPro Copy trading VexPro">
 <section id="copy">
   <h2><span class="n">T14</span> Copy trading VexPro</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Copy">Copy</button><button type="button" class="tagchip" data-tag="VexPro">VexPro</button></div>
   <ul>
@@ -1206,7 +1443,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-reglas" data-panel="reglas" data-search="Reglas Errores Reglas de oro / errores que cuestan">
+<div class="panel a-reglas" id="panel-reglas" data-panel="reglas" data-search="Reglas Errores Reglas de oro / errores que cuestan">
 <section id="reglas">
   <h2><span class="n">T15</span> Reglas de oro / errores que cuestan</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Reglas">Reglas</button><button type="button" class="tagchip" data-tag="Errores">Errores</button></div>
   <ul>
@@ -1234,7 +1471,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-ejemplos" data-panel="ejemplos" data-search="Ejemplos profesor receta completa divergencia VWAP 5600 caida 4702 pips">
+<div class="panel a-ejemplos" id="panel-ejemplos" data-panel="ejemplos" data-search="Ejemplos profesor receta completa divergencia VWAP 5600 caida 4702 pips">
 <section id="ejemplos">
   <h2><span class="n">✦</span> Ejemplos del profesor — así se marca</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Ejemplos">Ejemplos</button><button type="button" class="tagchip" data-tag="Profesor">Profesor</button></div>
   <p>Cuatro ejemplos trabajados en clase, con la imagen y los pasos numerados tal como los marcó el profesor. Entrada, SL y TP solo como él los dijo: nada inventado.</p>
@@ -1318,7 +1555,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-curso" data-panel="curso" data-search="Curso Resumen El curso en una línea">
+<div class="panel a-curso" id="panel-curso" data-panel="curso" data-search="Curso Resumen El curso en una línea">
 <section id="curso">
   <h2><span class="n">·</span> El curso en una línea</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Curso">Curso</button><button type="button" class="tagchip" data-tag="Resumen">Resumen</button></div>
   <p>El curso de trading de <b>Daniel Vasquez</b> (Hotmart, club <b>“Market Makers Zone”</b>), generación 2. Daniel tiene ~8 años de experiencia y 4 años siendo rentable. Enseña a operar como opera el market maker: leyendo dónde está la liquidez, esperando la zona correcta y entrando solo con confirmaciones.</p>
@@ -1334,7 +1571,7 @@
 <details class="detalle"><summary><span class="d-arrow">▸</span>Detalle completo · CANAL DE WHATSAPP PARA GRUPO JUNIO 26 (01:01)</summary><div class="detalle-body"><ul><li>Video-anuncio: deja el link del nuevo canal/grupo de WhatsApp de la última generación (tercera o cuarta).</li><li>El link está en la descripción del video y en el adjunto "Materiales 1" ("WhatsApp Group Invite" / "Lectura Complementaria"). No se abrió ni se unió al grupo.</li><li>La nueva generación empieza en ~mes y medio, con clases en vivo; mientras tanto hay acceso a las clases de la generación anterior, que se siguen subiendo a la plataforma.</li><li>Visual: Guillermo en su cuarto, gráfico USDMXN 4h de TradingView detrás. Sin tablas ni diapositivas.</li></ul></div></details>
 </section>
 </div>
-<div class="panel" id="panel-indice" data-panel="indice" data-search="Lecciones Índice Índice de lecciones">
+<div class="panel a-indice" id="panel-indice" data-panel="indice" data-search="Lecciones Índice Índice de lecciones">
 <section id="indice">
   <h2><span class="n">·</span> Índice de lecciones</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Lecciones">Lecciones</button><button type="button" class="tagchip" data-tag="Índice">Índice</button></div>
   <p>Todas las lecciones vistas del curso, con su duración y lo que enseñó cada una. <b>72 entradas en total</b> (35 del módulo 1 y 37 del módulo 2). La <b>Bienvenida del módulo 1</b> aparece listada pero nunca se vio (ya estaba concluida). La <b>Clase 19 de bonos extra</b> del módulo 1 está duplicada en Hotmart (el mismo video dos veces). Las 3 lecciones tempranas del módulo 1 (fractalidad, canal de WhatsApp/broker y clase especial Exness) se volvieron a ver el 27 nov 2026 con capturas.</p>
@@ -1418,7 +1655,7 @@
 </section>
 </div>
 
-<div class="panel" id="panel-receta" data-panel="receta" data-search="receta checklist pasos operar tradingview exness practica">
+<div class="panel a-receta" id="panel-receta" data-panel="receta" data-search="receta checklist pasos operar tradingview exness practica">
 <section>
   <h2><span class="n">★</span> La receta — para analizar juntos</h2>
   <div class="tags"><button type="button" class="tagchip" data-tag="Receta">Receta</button><button type="button" class="tagchip" data-tag="Práctica">Práctica</button></div>
@@ -1459,7 +1696,7 @@
 </div>
 
 
-<div class="panel" id="panel-grafica" data-panel="grafica" data-search="grafica tradingview en vivo xauusd oro btc bitcoin eurusd gbpusd usdjpy spx chart vela">
+<div class="panel a-grafica" id="panel-grafica" data-panel="grafica" data-search="grafica tradingview en vivo xauusd oro btc bitcoin eurusd gbpusd usdjpy spx chart vela">
 <section>
   <h2><span class="n">◉</span> Gráfica en vivo — TradingView + Exness Terminal</h2>
   <div class="tags"><button type="button" class="tagchip" data-tag="TradingView">TradingView</button><button type="button" class="tagchip" data-tag="Oro">Oro</button><button type="button" class="tagchip" data-tag="Análisis">Análisis</button></div>
@@ -1485,7 +1722,7 @@
 </div>
 
 
-<div class="panel" id="panel-galeria" data-panel="galeria" data-search="galeria capturas imagenes fotos charts graficos clases">
+<div class="panel a-galeria" id="panel-galeria" data-panel="galeria" data-search="galeria capturas imagenes fotos charts graficos clases">
 <section>
   <h2><span class="n">▦</span> Galería — capturas de las clases</h2>
   <div class="tags"><button type="button" class="tagchip" data-tag="Capturas">Capturas</button><button type="button" class="tagchip" data-tag="Gráficos">Gráficos</button></div>
@@ -1535,7 +1772,7 @@
   </div>
 </section>
 </div>
-<div class="panel" id="panel-calculadora" data-panel="calculadora" data-search="calculadora lotaje riesgo lote cent pips cuenta">
+<div class="panel a-calculadora" id="panel-calculadora" data-panel="calculadora" data-search="calculadora lotaje riesgo lote cent pips cuenta">
 <section>
   <h2><span class="n">▤</span> Calculadora de lotaje</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Riesgo">Riesgo</button><button type="button" class="tagchip" data-tag="Lotaje">Lotaje</button></div>
   <p>La tabla de lotaje de la Clase 16, en vivo: solo se mueven cuenta, % y SL. El % no se cambia en todo el año. El riesgo en USD es cuenta × %; el lote es riesgo ÷ (SL en pips × valor del pip por lote).</p>
@@ -1556,10 +1793,10 @@
     <li>El lote se redondea <b>hacia abajo</b> a 2 decimales, como en la clase: 0.0375 → 0.03.</li>
     <li>Error común de la Clase 4: se multiplica la <b>equivalencia por pip</b>, no el tamaño del lote.</li>
   </ul>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="riesgo">→ Tema 9 · Riesgo</button><button type="button" class="tab jump" data-target="descargables">→ Descargar la tabla en Excel</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-riesgo" data-target="riesgo">→ Tema 9 · Riesgo</button><button type="button" class="tab jump a-descargables" data-target="descargables">→ Descargar la tabla en Excel</button></div>
 </section>
 </div>
-<div class="panel" id="panel-journal" data-panel="journal" data-search="bitacora anotar operaciones journal estadisticas efectividad pips">
+<div class="panel a-journal" id="panel-journal" data-panel="journal" data-search="bitacora anotar operaciones journal estadisticas efectividad pips">
 <section>
   <h2><span class="n">✎</span> Mi bitácora — anota tus operaciones</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Bitácora">Bitácora</button><button type="button" class="tagchip" data-tag="Estadísticas">Estadísticas</button></div>
   <p>La bitácora hace el trading profesional (Clase 14, módulo 2): registra cada operación, dale seguimiento por par y revisa tus estadísticas. Se guarda en este navegador.</p>
@@ -1583,10 +1820,10 @@
   <div class="table-wrap"><table class="jtable"><thead><tr><th>Fecha</th><th>Par</th><th>Dir.</th><th>Zona</th><th>Figura</th><th>Fibo</th><th>Entrada</th><th>SL</th><th>TP</th><th>Pips</th><th>%</th><th>Notas</th><th></th></tr></thead><tbody id="jBody"></tbody></table></div>
   <p><button type="button" class="btn" id="jCsv">Exportar a CSV</button> <button type="button" class="btn btn-danger" id="jClear">Borrar toda la bitácora</button></p>
   <p class="mini">Se guarda en este navegador (localStorage). Para llevarla a otro dispositivo, expórtala a CSV o baja la plantilla en Descargables.</p>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="bitacora">→ Tema 10 · Bitácora y plan del año</button><button type="button" class="tab jump" data-target="descargables">→ Plantilla de bitácora en Excel</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-bitacora" data-target="bitacora">→ Tema 10 · Bitácora y plan del año</button><button type="button" class="tab jump a-descargables" data-target="descargables">→ Plantilla de bitácora en Excel</button></div>
 </section>
 </div>
-<div class="panel" id="panel-niveles" data-panel="niveles" data-search="niveles grupo watchlist oro btc spx usdjpy usdmxn zonas">
+<div class="panel a-niveles" id="panel-niveles" data-panel="niveles" data-search="niveles grupo watchlist oro btc spx usdjpy usdmxn zonas">
 <section>
   <h2><span class="n">◎</span> Niveles vigentes del grupo</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Niveles">Niveles</button><button type="button" class="tagchip" data-tag="Watchlist">Watchlist</button></div>
   <p class="mini">Última revisión exitosa: <b>jueves 26 nov 18:05</b> — se actualiza cuando vuelvan las revisiones. Nada aquí es inventado: son los niveles que dijeron Daniel y los compañeros en los chats.</p>
@@ -1601,10 +1838,10 @@
   </tbody></table></div>
   <p><b>Precios de referencia (cierre viernes 27 nov):</b> oro ~3,654 · plata ~43.70 · BTC ~59,416 · SPX 7,297 · DXY ~104 · USD/MXN ~19.66.</p>
   <div class="rule">Postura de la última revisión: <b>NO ENTRAR</b> sin confirmación. El rebote del oro desde 3,426 es táctico, no confirmado.</div>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="grafica">→ Ver estos niveles en la gráfica</button><button type="button" class="tab jump" data-target="modo">→ Modo de operar</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-grafica" data-target="grafica">→ Ver estos niveles en la gráfica</button><button type="button" class="tab jump a-modo" data-target="modo">→ Modo de operar</button></div>
 </section>
 </div>
-<div class="panel" id="panel-quiz" data-panel="quiz" data-search="quiz preguntas examen repaso test">
+<div class="panel a-quiz" id="panel-quiz" data-panel="quiz" data-search="quiz preguntas examen repaso test">
 <section>
   <h2><span class="n">?</span> Quiz — ¿quedó el tema?</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Quiz">Quiz</button><button type="button" class="tagchip" data-tag="Repaso">Repaso</button></div>
   <p>24 preguntas de las lecciones. Toca una respuesta y te dice al momento si quedó y por qué. Si fallas una, vuelve a su tema.</p>
@@ -1613,7 +1850,7 @@
   <div id="quizBox"></div>
 </section>
 </div>
-<div class="panel" id="panel-errores" data-panel="errores" data-search="errores no hagas esto equivocaciones perder">
+<div class="panel a-errores" id="panel-errores" data-panel="errores" data-search="errores no hagas esto equivocaciones perder">
 <section>
   <h2><span class="n">✕</span> No hagas esto — errores que cuestan</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Errores">Errores</button><button type="button" class="tagchip" data-tag="Psicología">Psicología</button></div>
   <p>Los errores que Daniel y Guillermo repiten en clase que no se deben cometer. Cada uno con su lección de origen.</p>
@@ -1627,10 +1864,10 @@
   <div class="err-item"><b>Cerrar manual.</b> Solo hay 3 salidas: SL, nivel protegido (breakeven) o TP. Cerrar manual es lo que impide dejar correr las operaciones.<p class="mini">Origen: Clase 22 y Q&amp;A, módulo 2.</p></div>
   <div class="err-item"><b>Promediar a la baja sin ganancia.</b> Daniel promedió una entrada usando la ganancia de la operación, y el grupo lo cuestionó: promediar no es la estrategia, las confirmaciones mandan. Nunca se promedia para rescatar una operación perdedora.<p class="mini">Origen: grupo de ayuda, nov 2026; estrategia del curso.</p></div>
   <div class="err-item"><b>Entrar solo por momentum, sin las confirmaciones.</b> Las entradas por momentum o continuación son de alto riesgo y avanzadas: la dirección ya viajó mucho y un retroceso tiene que venir. Sin zona de interés y sin confirmaciones, no se entra.<p class="mini">Origen: Clase 20 de agosto, módulo 2.</p></div>
-  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump" data-target="quiz">→ Ponte a prueba en el quiz</button><button type="button" class="tab jump" data-target="reglas">→ Tema 15 · Reglas de oro</button></div>
+  <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-quiz" data-target="quiz">→ Ponte a prueba en el quiz</button><button type="button" class="tab jump a-reglas" data-target="reglas">→ Tema 15 · Reglas de oro</button></div>
 </section>
 </div>
-<div class="panel" id="panel-descargables" data-panel="descargables" data-search="descargar excel pdf bitacora receta tabla lotaje archivos">
+<div class="panel a-descargables" id="panel-descargables" data-panel="descargables" data-search="descargar excel pdf bitacora receta tabla lotaje archivos">
 <section>
   <h2><span class="n">⇩</span> Descargables</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Descargas">Descargas</button><button type="button" class="tagchip" data-tag="Archivos">Archivos</button></div>
   <p>Archivos para bajar y usar fuera de la página.</p>
@@ -1643,10 +1880,10 @@
 </section>
 </div>
 
-</div></main>
+</div></main></div>
 <footer><div class="wrap">
   <p><b>Apuntes personales de estudio</b> — resúmenes breves del curso Market Maker Method (Hotmart, “Market Makers Zone”). No es asesoría financiera. Las imágenes son capturas de las clases y del grupo, guardadas para repaso.</p>
-  <p style="margin-top:8px">Última actualización: 29 nov 2026 · v5: calculadora de lotaje + mi bitácora + niveles del grupo + gráfica mejorada (8 símbolos, 1h/4h/1D, VWAP + RSI, calendario económico) + quiz de 24 preguntas + errores del profesor + notas por tema + descargables · Módulo 1 y Módulo 2 al 100% · 73 vistas (72 únicas) · Pendiente: enseñanza de “promediar” por WhatsApp · Próximas clases en vivo y Q&amp;A se agregan aquí.</p>
+  <p style="margin-top:8px">Última actualización: 29 nov 2026 · v7: Mi página (tablero visual), precios en vivo, color por tema · v5: calculadora de lotaje + mi bitácora + niveles del grupo + gráfica mejorada (8 símbolos, 1h/4h/1D, VWAP + RSI, calendario económico) + quiz de 24 preguntas + errores del profesor + notas por tema + descargables · Módulo 1 y Módulo 2 al 100% · 73 vistas (72 únicas) · Pendiente: enseñanza de “promediar” por WhatsApp · Próximas clases en vivo y Q&amp;A se agregan aquí.</p>
 </div></footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Imagen ampliada">
   <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar">&#10005;</button>
@@ -1675,6 +1912,7 @@
     var b = $('#themeBtn');
     if (b) b.textContent = (t === 'light') ? '\u263E Modo oscuro' : '\u2600 Modo claro';
     if (window.__tvInit) window.__tvInit();
+    if (window.__buildTape) window.__buildTape();
   }
   $('#themeBtn').addEventListener('click', function(){
     applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
@@ -1693,7 +1931,50 @@
   }
   tabs.forEach(function(t){ t.addEventListener('click', function(){ showPanel(t.getAttribute('data-target')); }); });
 
-  /* ---------- search + tag filter ---------- */
+  
+  /* ---------- v7: vistas Mi página / El curso completo ---------- */
+  function showView(v){
+    var mp = document.getElementById('view-mipagina'), cv = document.getElementById('view-curso');
+    if (mp) mp.hidden = (v !== 'mipagina');
+    if (cv) cv.hidden = (v !== 'curso');
+    $$('.viewbtn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-view') === v); });
+    try{ localStorage.setItem('mmm-view', v); }catch(e){}
+    window.scrollTo(0, 0);
+  }
+  function goPanel(id){ showView('curso'); showPanel(id); }
+  $$('.viewbtn').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-view')); }); });
+  $$('.gopanel').forEach(function(b){ b.addEventListener('click', function(){ goPanel(b.getAttribute('data-goto')); }); });
+
+  /* ---------- v7: ticker en vivo (TradingView Ticker Tape) ---------- */
+  function buildTape(){
+    var box = document.getElementById('tapeBox');
+    if (!box) return;
+    box.innerHTML = '<div class="tradingview-widget-container__widget"></div>';
+    var s = document.createElement('script');
+    s.type = 'text/javascript'; s.async = true;
+    s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+    s.textContent = JSON.stringify({symbols: [
+      {proName: 'OANDA:XAUUSD', title: 'Oro'},
+      {proName: 'OANDA:XAGUSD', title: 'Plata'},
+      {proName: 'BITSTAMP:BTCUSD', title: 'Bitcoin'},
+      {proName: 'SP:SPX', title: 'S&P 500'},
+      {proName: 'TVC:DXY', title: 'Dólar'},
+      {proName: 'FX:USDMXN', title: 'USD/MXN'},
+      {proName: 'FX:EURUSD', title: 'EUR/USD'},
+      {proName: 'FX:USDJPY', title: 'USD/JPY'}
+    ], showSymbolLogo: true, isTransparent: false, displayMode: 'adaptive', colorTheme: tvTheme(), locale: 'es'});
+    box.appendChild(s);
+    window.__buildTape = buildTape;
+    clearTimeout(window.__tapeTimer);
+    window.__tapeTimer = setTimeout(function(){
+      if (!box.querySelector('iframe')){
+        var n = document.getElementById('tapeNote');
+        if (n) n.textContent = 'Precios en vivo · TradingView — sin conexión ahora, abre la gráfica en vivo';
+      }
+    }, 9000);
+  }
+
+/* ---------- search + tag filter ---------- */
   var searchInput = $('#search'), clearBtn = $('#searchClear'), meta = $('#searchMeta');
   var timer = null;
   function norm(s){ return (s || '').toLowerCase(); }
@@ -2124,8 +2405,11 @@
   var lastTab = null;
   try{ lastTab = localStorage.getItem('mmm-tab'); }catch(e){}
   var startTab = (lastTab && document.getElementById('panel-' + lastTab)) ? lastTab : 'modo';
+  var startView = 'mipagina'; try{ var _v = localStorage.getItem('mmm-view'); if (_v === 'curso' || _v === 'mipagina') startView = _v; }catch(e){}
+  showView(startView);
   showPanel(startTab, false);
   applyTheme(root.getAttribute('data-theme') || 'dark');
+  buildTape();
 })();
 </script>
 </body>
