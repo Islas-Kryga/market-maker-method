@@ -332,6 +332,29 @@
   /* ticker en vivo */
   .tape-wrap{border-bottom:1px solid var(--border);background:var(--panel)}
   .tape-note{font-size:11px;color:var(--muted);padding:2px 20px 6px;text-align:right}
+
+  /* ===== v8: paso a paso, Fibonacci de un vistazo, ¿Entro o no? ===== */
+  .steps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+  .step-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .step-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .step-card .sb{padding:10px 12px 12px}
+  .step-card b{display:block;font-size:15px;margin-bottom:4px}
+  .step-card .sn{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#111;text-align:center;font-size:14px;line-height:24px;margin-right:7px;vertical-align:2px}
+  .step-card span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45}
+  .fibo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px}
+  .fibo-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+  .fibo-card h4{margin:0 0 6px;font-size:17px}
+  .big-nums{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+  .big-nums .bn{font-size:19px;font-weight:800;padding:4px 10px;border-radius:8px}
+  .bn.blue{background:rgba(37,99,235,.14);color:#2563eb}
+  .bn.red{background:rgba(220,38,38,.12);color:#dc2626}
+  .fibo-card p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .entro-card{background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .gomipagina{display:inline-block;background:var(--gold);color:#111;border:none;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;margin:6px 0 12px}
+  .chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin:14px 0;box-shadow:var(--shadow)}
+  .chart-wrap h4{margin:0 0 8px;font-size:16px}
+  .chart-wrap p{margin:8px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+
 </style>
 </head>
 <body>
@@ -374,7 +397,58 @@
     <button type="button" class="act-card a-descargables gopanel" data-goto="descargables"><span class="ic">⬇</span><b>Descargables</b><span>Excel, plantilla y receta.</span></button>
   </div>
 
-  <section class="dash-sec">
+  
+    <section class="dash-sec" id="pasoapaso">
+      <h3>📸 Cómo operar paso a paso</h3>
+      <p class="dash-sub">Cada paso con su imagen de la lección. Si un paso no se cumple, no hay operación: se espera.</p>
+      <div class="steps-grid">
+      <div class="step-card"><img src="capturas/prz-tres-zonas-oro.jpg" alt="Paso 1: Dirección mensual" loading="lazy"><div class="sb"><b><span class="sn">1</span>Dirección mensual</b><span>Empieza en el mensual: máximos, mínimos y zonas. El mensual da la dirección, el 4h da la entrada.</span></div></div>
+      <div class="step-card"><img src="capturas/clase-10agosto-xauusd-4h-4427-entrada-70.jpg" alt="Paso 2: Zonas en 4h" loading="lazy"><div class="sb"><b><span class="sn">2</span>Zonas en 4h</b><span>Baja a 4h y delimita tu rango operativo y tus zonas. Análisis de 10–15 minutos, sin entrar de inmediato.</span></div></div>
+      <div class="step-card"><img src="capturas/prz-zonas-reversion-oro-4h.jpg" alt="Paso 3: Marca la PRZ" loading="lazy"><div class="sb"><b><span class="sn">3</span>Marca la PRZ</b><span>Zona donde el precio se movió con mucha fuerza, no donde tocó muchas veces.</span></div></div>
+      <div class="step-card"><img src="capturas/figuras-m-oro.jpg" alt="Paso 4: Espera la figura M o W" loading="lazy"><div class="sb"><b><span class="sn">4</span>Espera la figura M o W</b><span>M = venta, W = compra. Se traza antes de que se forme; con la figura ya hecha es tarde.</span></div></div>
+      <div class="step-card"><img src="capturas/fibo1-trazado-m-oro.jpg" alt="Paso 5: Traza el Fibonacci" loading="lazy"><img src="capturas/fibo2-niveles-127-141-1618.jpg" alt="Paso 5: Traza el Fibonacci" loading="lazy"><div class="sb"><b><span class="sn">5</span>Traza el Fibonacci</b><span>Fibo 1: 70/79/100, SL 0.95/1.13. Fibo 2 (terceras figuras): 1.27/1.41/1.618.</span></div></div>
+      <div class="step-card"><img src="capturas/spike-vendedor.jpg" alt="Paso 6: Espera el cierre de la vela" loading="lazy"><div class="sb"><b><span class="sn">6</span>Espera el cierre de la vela</b><span>Nunca se entra en la vela que llega con fuerza. Spike, envolvente o agotamiento al cierre.</span></div></div>
+      <div class="step-card"><img src="capturas/clase-repaso-traslape-m-fib-1618.jpg" alt="Paso 7: Suma traslape o manipulación" loading="lazy"><div class="sb"><b><span class="sn">7</span>Suma traslape o manipulación</b><span>Traslape Londres–Nueva York o inicio/fin de día, sesión o semana. 2–3 confirmaciones bastan.</span></div></div>
+      <div class="step-card"><img src="capturas/tabla-lotaje-excel.jpg" alt="Paso 8: Calcula el riesgo en la tabla" loading="lazy"><div class="sb"><b><span class="sn">8</span>Calcula el riesgo en la tabla</b><span>Máximo 2% por operación. Solo se mueven cuenta, % y SL. El % no cambia en todo el año.</span></div></div>
+      <div class="step-card"><img src="capturas/bitacora-watchlist.jpg" alt="Paso 9: Anótalo en la bitácora" loading="lazy"><div class="sb"><b><span class="sn">9</span>Anótalo en la bitácora</b><span>Por qué entras, niveles y riesgo, ANTES de entrar. Si no está en la bitácora, no existe.</span></div></div>
+      <div class="step-card"><img src="capturas/clase-10agosto-xauusd-4h-doble-piso-w-break-even.jpg" alt="Paso 10: Breakeven y TP" loading="lazy"><div class="sb"><b><span class="sn">10</span>Breakeven y TP</b><span>Cuando avanza, SL a breakeven y luego en ganancia. TP en la base del movimiento. No cierres manual.</span></div></div>
+      </div>
+    </section>
+
+    <section class="dash-sec" id="fiboglance">
+      <h3>📐 Fibonacci de un vistazo</h3>
+      <p class="dash-sub">Los dos Fibonacci, sin ir a la pestaña del curso. Azul = entrada, rojo = SL.</p>
+      <div class="fibo-grid">
+        <div class="fibo-card a-fibonacci1">
+          <h4>Fibo 1 · con figuras, en zonas de reversión</h4>
+          <svg viewBox="0 0 720 330" role="img" aria-label="Niveles de Fibonacci 1" style="width:100%;height:auto;display:block">
+<line x1="120" y1="30" x2="680" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="35" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">1.13</text><text x="690" y="35" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">SL · 7,710.31</text>
+<line x1="120" y1="70" x2="680" y2="70" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="75" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">100%</text><text x="690" y="75" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA · 7,694.54</text>
+<line x1="120" y1="100" x2="680" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="105" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">0.95</text><text x="690" y="105" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">SL · 7,680.48</text>
+<line x1="120" y1="145" x2="680" y2="145" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="150" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">79%</text><text x="690" y="150" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA · 7,669.07</text>
+<line x1="120" y1="175" x2="680" y2="175" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="180" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">70%</text><text x="690" y="180" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA</text>
+<line x1="120" y1="255" x2="680" y2="255" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/><text x="110" y="260" text-anchor="end" font-size="15" font-weight="800" fill="currentColor">0</text><text x="690" y="260" text-anchor="end" font-size="13" font-weight="700" fill="currentColor" opacity="0.75">cuello · 7,573.24</text>
+<text x="360" y="310" text-anchor="middle" font-size="12.5" fill="currentColor" opacity="0.7">Ejemplo real de la clase: oro 4h · M: 0 en el cuello, 1 en el codo izquierdo</text>
+</svg>
+          <div class="big-nums"><span class="bn blue">70%</span><span class="bn blue">79%</span><span class="bn blue">100%</span><span class="bn red">SL 0.95</span><span class="bn red">SL 1.13</span></div>
+          <p>M: de arriba a abajo (0 en el cuello, 1 en el codo izquierdo). W: de abajo a arriba. No entrar al toque: esperar el cierre de la vela. <b>0.95 y 1.13, no 1.3.</b></p>
+        </div>
+        <div class="fibo-card a-fibonacci2">
+          <h4>Fibo 2 · solo terceras figuras</h4>
+          <svg viewBox="0 0 720 330" role="img" aria-label="Niveles de Fibonacci 2" style="width:100%;height:auto;display:block">
+<polyline points="40,280 150,150 250,215 350,150 460,112 570,72 680,52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="120" y1="35" x2="680" y2="35" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="40" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">SL</text><text x="690" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">más allá de 1.618</text>
+<line x1="120" y1="72" x2="680" y2="72" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="77" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.618</text><text x="690" y="77" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada · grandes retornos</text>
+<line x1="120" y1="112" x2="680" y2="112" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="117" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.41</text><text x="690" y="117" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada</text>
+<line x1="120" y1="150" x2="680" y2="150" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="155" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.27</text><text x="690" y="155" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada favorita</text>
+<text x="360" y="310" text-anchor="middle" font-size="12.5" fill="currentColor" opacity="0.7">Solo terceras figuras · SL chico: oro 50–70 pips · los niveles son zonas, no líneas exactas</text>
+</svg>
+          <div class="big-nums"><span class="bn blue">1.27 ★</span><span class="bn blue">1.41</span><span class="bn blue">1.618</span><span class="bn red">SL &gt; 1.618</span></div>
+          <p>1.27 es el favorito (llega rápido al TP); 1.618, para grandes retornos. SL chico: oro 50–70 pips. Los niveles son zonas, no líneas exactas.</p>
+        </div>
+      </div>
+    </section>
+<section class="dash-sec">
     <h3>🔢 Números clave</h3>
     <div class="key-grid">
       <div class="key-card a-fibonacci1"><b>70 · 79 · 100</b><span>Fibo 1 — entradas (azul)</span></div>
@@ -399,6 +473,23 @@
     </div>
     <p class="dash-note">Postura de la última revisión: <b>NO ENTRAR</b> sin confirmación. El detalle está en la pestaña Niveles.</p>
   </section>
+
+    <section class="dash-sec" id="entrono">
+      <h3>❓ ¿Entro o no?</h3>
+      <p class="dash-sub">El chequeo rápido antes de entrar. Si alguna es “No”, todavía no es entrada.</p>
+      <div class="entro-card">
+        <table class="quick-table"><tr><th>Pregunta</th><th style="width:110px">Respuesta</th></tr>
+      <tr><td>¿Zona de reversión marcada?</td><td><select id="e1" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+      <tr><td>¿Figura M/W en la zona?</td><td><select id="e2" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+      <tr><td>¿Nivel Fib alcanzado (70/79/100 o 1.27/1.41/1.618)?</td><td><select id="e3" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+      <tr><td>¿La vela cerró con confirmación?</td><td><select id="e4" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+      <tr><td>¿Confirmaciones ≥ 2 (traslape, manipulación, divergencia, psicología)?</td><td><select id="e5" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+      <tr><td>¿Riesgo ≤ 2% y lote según la tabla?</td><td><select id="e6" class="quick2-sel"><option value="">—</option><option value="si">Sí</option><option value="no">No</option></select></td></tr>
+        </table>
+        <div class="verdict" id="quick2Verdict">Contesta las 6 preguntas para ver el veredicto.</div>
+        <p style="margin:10px 0 0"><button id="quick2Reset" class="gomipagina" style="margin:0">Limpiar</button></p>
+      </div>
+    </section>
 
   <section class="dash-sec">
     <h3>🧭 Así opera Dani</h3>
@@ -477,7 +568,42 @@
         </svg>
         <p>Nunca solo 4h: sin la dirección del mensual, operas a ciegas. Se analiza en 10–15 minutos y no se entra de inmediato.</p>
       </div>
-    </div>
+    
+        <div class="diag-card a-fractalidad"><h4>El ciclo como gráfica de precio</h4>
+          <svg viewBox="0 0 720 320" role="img" aria-label="Ciclo Market Maker como gráfica de precio" style="width:100%;height:auto;display:block">
+<line x1="40" y1="60" x2="700" y2="60" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="120" x2="700" y2="120" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="180" x2="700" y2="180" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="240" x2="700" y2="240" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="290" x2="700" y2="290" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="40" y="180" width="190" height="50" fill="#16a34a" opacity="0.10"/>
+<rect x="580" y="52" width="120" height="48" fill="#f59e0b" opacity="0.12"/>
+<polyline points="40,205 80,198 120,212 160,196 200,206 230,200 255,202 280,252 305,248 330,210 370,178 410,140 450,105 500,80 540,72 580,76 620,84 660,80 700,86" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="270" y1="258" x2="340" y2="258" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="305" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">caza stops</text>
+<text x="135" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">1 · Acumulación (lateral)</text>
+<text x="305" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">2 · Manipulación (movimiento falso)</text>
+<text x="480" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">3 · Movimiento verdadero</text>
+<text x="640" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706">4 · Distribución</text>
+<text x="46" y="22" font-size="12" fill="currentColor" opacity="0.7">Precio</text>
+<text x="694" y="312" text-anchor="end" font-size="12" fill="currentColor" opacity="0.7">Tiempo →</text>
+</svg>
+          <p>El ciclo del Market Maker: M, A, W, W, W, M. Primero acumula en lateral, luego caza stops con un movimiento falso, y ahí viene el movimiento verdadero.</p>
+        </div>
+
+        <div class="diag-card a-divergencia"><h4>Divergencia: precio vs RSI</h4>
+          <svg viewBox="0 0 720 360" role="img" aria-label="Divergencia precio RSI" style="width:100%;height:auto;display:block">
+<rect x="20" y="10" width="680" height="150" fill="none" stroke="currentColor" stroke-opacity="0.2"/>
+<polyline points="60,135 150,55 210,105 300,35 390,135" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="55" x2="300" y2="35" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450" y="60" font-size="14" font-weight="800" fill="#dc2626">Precio: codo derecho MÁS ALTO</text>
+<text x="450" y="82" font-size="12.5" fill="currentColor" opacity="0.75">figura M, el precio sube</text>
+<rect x="20" y="200" width="680" height="140" fill="none" stroke="currentColor" stroke-opacity="0.2"/>
+<line x1="20" y1="222" x2="700" y2="222" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 4"/><text x="690" y="216" text-anchor="end" font-size="12" font-weight="700" fill="currentColor">70</text>
+<polyline points="60,250 150,222 210,272 300,245 390,292" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="222" x2="300" y2="245" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450" y="250" font-size="14" font-weight="800" fill="#2563eb">RSI 14: codo derecho MÁS BAJO</text>
+<text x="450" y="272" font-size="12.5" fill="currentColor" opacity="0.75">el RSI baja: divergencia en 70 = venta</text>
+</svg>
+          <p>Divergencia en 70 = venta. Solo figura 3 / Fibo 2. Es una confirmación más, no obligatoria.</p>
+        </div>
+      </div>
   </section>
   <p class="dash-note">Todo el detalle, tema por tema, está en <b>El curso completo</b> →</p>
  </div>
@@ -546,7 +672,9 @@
   <div class="noresults" id="noresults">Sin coincidencias. Prueba con otra palabra: PRZ, Fibonacci, riesgo, Exness, VWAP&hellip;</div>
 <div class="panel a-modo" id="panel-modo" data-panel="modo" data-search="Modo de operar pasos operar practica receta">
 <section id="modo">
-  <h2><span class="n">▶</span> Modo de operar — paso a paso</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Modo de operar">Modo de operar</button><button type="button" class="tagchip" data-tag="Pasos">Pasos</button></div>
+  <h2><span class="n">▶</span> Modo de operar — paso a paso</h2>
+<p><button class="gomipagina" data-scroll="pasoapaso">📸 Ver el paso a paso con imágenes →</button></p>
+<div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Modo de operar">Modo de operar</button><button type="button" class="tagchip" data-tag="Pasos">Pasos</button></div>
   <p>El procedimiento completo, en orden. <b>TradingView para analizar, Exness para operar.</b> Si un paso no se cumple, no hay operación: se espera.</p>
 <div class="steps" style="margin:14px 0 6px">
   <div class="step a-fundamental"><span class="n">1</span><b>Zonas mensuales</b><span>Extremos históricos</span></div>
@@ -631,7 +759,23 @@
 </div>
 <div class="panel a-fractalidad" id="panel-fractalidad" data-panel="fractalidad" data-search="Fractalidad Estructura Fractalidad y estructura">
 <section id="fractalidad">
-  <h2><span class="n">T1</span> Fractalidad y estructura</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fractalidad">Fractalidad</button><button type="button" class="tagchip" data-tag="Estructura">Estructura</button></div>
+  <h2><span class="n">T1</span> Fractalidad y estructura</h2>
+<div class="chart-wrap"><h4>El ciclo como gráfica de precio</h4>
+<svg viewBox="0 0 720 320" role="img" aria-label="Ciclo Market Maker como gráfica de precio" style="width:100%;height:auto;display:block">
+<line x1="40" y1="60" x2="700" y2="60" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="120" x2="700" y2="120" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="180" x2="700" y2="180" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="240" x2="700" y2="240" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="40" y1="290" x2="700" y2="290" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<rect x="40" y="180" width="190" height="50" fill="#16a34a" opacity="0.10"/>
+<rect x="580" y="52" width="120" height="48" fill="#f59e0b" opacity="0.12"/>
+<polyline points="40,205 80,198 120,212 160,196 200,206 230,200 255,202 280,252 305,248 330,210 370,178 410,140 450,105 500,80 540,72 580,76 620,84 660,80 700,86" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="270" y1="258" x2="340" y2="258" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="305" y="278" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">caza stops</text>
+<text x="135" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#16a34a">1 · Acumulación (lateral)</text>
+<text x="305" y="300" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">2 · Manipulación (movimiento falso)</text>
+<text x="480" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">3 · Movimiento verdadero</text>
+<text x="640" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="#d97706">4 · Distribución</text>
+<text x="46" y="22" font-size="12" fill="currentColor" opacity="0.7">Precio</text>
+<text x="694" y="312" text-anchor="end" font-size="12" fill="currentColor" opacity="0.7">Tiempo →</text>
+</svg>
+<p>El ciclo del Market Maker: M, A, W, W, W, M. Primero acumula en lateral, luego caza stops con un movimiento falso, y ahí viene el movimiento verdadero.</p></div><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fractalidad">Fractalidad</button><button type="button" class="tagchip" data-tag="Estructura">Estructura</button></div>
   <p>El mercado se repite en todos los timeframes. Solo tiene tres direcciones: <b>alcista, acumulación (lateral) y bajista</b>. Los profesionales hablan de <b>direccionalidad</b>, no de “tendencia”.</p>
   <ul>
     <li>Un <b>fractal</b> es el zigzag del mercado: cada punto es fractalidad. Se trabaja con <b>máximos y mínimos</b>.</li>
@@ -782,7 +926,18 @@
 </div>
 <div class="panel a-fibonacci1" id="panel-fibonacci1" data-panel="fibonacci1" data-search="Fibonacci Fibo 1 Fibonacci 1 entradas 70 79 100 SL 0.95 1.13">
 <section id="fibonacci1">
-  <h2><span class="n">T4</span> Fibonacci 1 — entradas 70 · 79 · 100%</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 1">Fibo 1</button></div>
+  <h2><span class="n">T4</span> Fibonacci 1 — entradas 70 · 79 · 100%</h2>
+<div class="chart-wrap"><h4>Niveles de Fibo 1 en gráfica</h4>
+<svg viewBox="0 0 720 330" role="img" aria-label="Niveles de Fibonacci 1" style="width:100%;height:auto;display:block">
+<line x1="120" y1="30" x2="680" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="35" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">1.13</text><text x="690" y="35" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">SL · 7,710.31</text>
+<line x1="120" y1="70" x2="680" y2="70" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="75" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">100%</text><text x="690" y="75" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA · 7,694.54</text>
+<line x1="120" y1="100" x2="680" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="105" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">0.95</text><text x="690" y="105" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">SL · 7,680.48</text>
+<line x1="120" y1="145" x2="680" y2="145" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="150" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">79%</text><text x="690" y="150" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA · 7,669.07</text>
+<line x1="120" y1="175" x2="680" y2="175" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="180" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">70%</text><text x="690" y="180" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">ENTRADA</text>
+<line x1="120" y1="255" x2="680" y2="255" stroke="currentColor" stroke-opacity="0.5" stroke-width="2"/><text x="110" y="260" text-anchor="end" font-size="15" font-weight="800" fill="currentColor">0</text><text x="690" y="260" text-anchor="end" font-size="13" font-weight="700" fill="currentColor" opacity="0.75">cuello · 7,573.24</text>
+<text x="360" y="310" text-anchor="middle" font-size="12.5" fill="currentColor" opacity="0.7">Ejemplo real de la clase: oro 4h · M: 0 en el cuello, 1 en el codo izquierdo</text>
+</svg>
+<p>Ejemplo real de la clase: oro 4h. Azul = entrada, rojo = SL.</p></div><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 1">Fibo 1</button></div>
   <p><b>El Fibonacci NO se usa de forma tradicional para medir un retroceso: se usa para encontrar la entrada directamente desde una figura en una posible zona de reversión.</b> Fibo 1 y Fibo 2 solo se usan con figuras, nunca solos. <b>Sí o sí, en zona de reversión.</b></p>
   <div class="jump-row" role="group" aria-label="Ir a">
     <button type="button" class="tab jump a-figuras" data-target="figuras">→ Figuras M / W</button>
@@ -942,7 +1097,17 @@
 </div>
 <div class="panel a-fibonacci2" id="panel-fibonacci2" data-panel="fibonacci2" data-search="Fibonacci Fibo 2 Fibonacci 2 extension manipulacion 1.27 1.41 1.618">
 <section id="fibonacci2">
-  <h2><span class="n">T5</span> Fibonacci 2 — extensión / manipulación</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 2">Fibo 2</button></div>
+  <h2><span class="n">T5</span> Fibonacci 2 — extensión / manipulación</h2>
+<div class="chart-wrap"><h4>Niveles de Fibo 2 en gráfica</h4>
+<svg viewBox="0 0 720 330" role="img" aria-label="Niveles de Fibonacci 2" style="width:100%;height:auto;display:block">
+<polyline points="40,280 150,150 250,215 350,150 460,112 570,72 680,52" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="120" y1="35" x2="680" y2="35" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/><text x="110" y="40" text-anchor="end" font-size="15" font-weight="800" fill="#dc2626">SL</text><text x="690" y="40" text-anchor="end" font-size="13" font-weight="700" fill="#dc2626">más allá de 1.618</text>
+<line x1="120" y1="72" x2="680" y2="72" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="77" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.618</text><text x="690" y="77" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada · grandes retornos</text>
+<line x1="120" y1="112" x2="680" y2="112" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="117" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.41</text><text x="690" y="117" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada</text>
+<line x1="120" y1="150" x2="680" y2="150" stroke="#2563eb" stroke-width="2.5"/><text x="110" y="155" text-anchor="end" font-size="15" font-weight="800" fill="#2563eb">1.27</text><text x="690" y="155" text-anchor="end" font-size="13" font-weight="700" fill="#2563eb">entrada favorita</text>
+<text x="360" y="310" text-anchor="middle" font-size="12.5" fill="currentColor" opacity="0.7">Solo terceras figuras · SL chico: oro 50–70 pips · los niveles son zonas, no líneas exactas</text>
+</svg>
+<p>Solo terceras figuras. 1.27 es el favorito; 1.618, para grandes retornos.</p></div><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Fibonacci">Fibonacci</button><button type="button" class="tagchip" data-tag="Fibo 2">Fibo 2</button></div>
   <p>El fibo de la trampa: busca la extensión del movimiento y la caza de stops. <b>Solo con las terceras figuras</b> (M de codo derecho más alto, W de codo derecho más bajo), en zonas de reversión. Se traza igual que el Fibo 1 y se usa igual: los niveles son una <b>zona de ejecución</b>, no líneas exactas.</p>
   <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-figuras" data-target="figuras">→ Figuras M / W</button><button type="button" class="tab jump a-divergencia" data-target="divergencia">→ Divergencia (solo con Fibo 2)</button><button type="button" class="tab jump a-receta" data-target="receta">→ La receta: checklist</button><button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button></div>
 <h3 style="margin:12px 0 6px;font-size:16px">Fibo 2 — extensión / manipulación</h3>
@@ -1040,7 +1205,22 @@
 </div>
 <div class="panel a-divergencia" id="panel-divergencia" data-panel="divergencia" data-search="Divergencia RSI Divergencia (RSI)">
 <section id="divergencia">
-  <h2><span class="n">T6</span> Divergencia (RSI)</h2><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Divergencia">Divergencia</button><button type="button" class="tagchip" data-tag="RSI">RSI</button></div>
+  <h2><span class="n">T6</span> Divergencia (RSI)</h2>
+<div class="chart-wrap"><h4>Divergencia: precio vs RSI</h4>
+<svg viewBox="0 0 720 360" role="img" aria-label="Divergencia precio RSI" style="width:100%;height:auto;display:block">
+<rect x="20" y="10" width="680" height="150" fill="none" stroke="currentColor" stroke-opacity="0.2"/>
+<polyline points="60,135 150,55 210,105 300,35 390,135" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="55" x2="300" y2="35" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450" y="60" font-size="14" font-weight="800" fill="#dc2626">Precio: codo derecho MÁS ALTO</text>
+<text x="450" y="82" font-size="12.5" fill="currentColor" opacity="0.75">figura M, el precio sube</text>
+<rect x="20" y="200" width="680" height="140" fill="none" stroke="currentColor" stroke-opacity="0.2"/>
+<line x1="20" y1="222" x2="700" y2="222" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="6 4"/><text x="690" y="216" text-anchor="end" font-size="12" font-weight="700" fill="currentColor">70</text>
+<polyline points="60,250 150,222 210,272 300,245 390,292" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="150" y1="222" x2="300" y2="245" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="450" y="250" font-size="14" font-weight="800" fill="#2563eb">RSI 14: codo derecho MÁS BAJO</text>
+<text x="450" y="272" font-size="12.5" fill="currentColor" opacity="0.75">el RSI baja: divergencia en 70 = venta</text>
+</svg>
+<p>Divergencia en 70 = venta. Solo figura 3 / Fibo 2. Una confirmación más, no obligatoria.</p></div><div class="tags" role="group" aria-label="Temas"><button type="button" class="tagchip" data-tag="Divergencia">Divergencia</button><button type="button" class="tagchip" data-tag="RSI">RSI</button></div>
   <div class="jump-row" role="group" aria-label="Ir a"><button type="button" class="tab jump a-fibonacci2" data-target="fibonacci2">→ Fibonacci 2: 1.27 · 1.41 · 1.618</button><button type="button" class="tab jump a-grafica" data-target="grafica">→ Gráfica en vivo</button></div>
   <ul>
     <li>La divergencia se usa <b>SOLO en la figura #3</b> (figuras de extensión, Fibo 2).</li>
@@ -1944,6 +2124,15 @@
   function goPanel(id){ showView('curso'); showPanel(id); }
   $$('.viewbtn').forEach(function(b){ b.addEventListener('click', function(){ showView(b.getAttribute('data-view')); }); });
   $$('.gopanel').forEach(function(b){ b.addEventListener('click', function(){ goPanel(b.getAttribute('data-goto')); }); });
+   $$('.gomipagina').forEach(function(b){
+     if (b.id === 'quick2Reset') return;
+     b.addEventListener('click', function(){
+       showView('mipagina');
+       var t = document.getElementById(b.getAttribute('data-scroll') || 'pasoapaso');
+       if (t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+     });
+   });
+
 
   /* ---------- v7: ticker en vivo (TradingView Ticker Tape) ---------- */
   function buildTape(){
@@ -2126,7 +2315,43 @@
     s.addEventListener('change', function(){ quickState[s.id] = s.value; saveJSON(QUICK_KEY, quickState); refreshQuick(); });
   });
   refreshQuick();
-  $('#recetaReset').addEventListener('click', function(){
+  
+   /* ---------- v8: ¿Entro o no? (chequeo independiente, misma lógica) ---------- */
+   var QUICK2_KEY = 'mmm-quick2-v1';
+   var quick2State = loadJSON(QUICK2_KEY);
+   var sels2 = $$('.quick2-sel');
+   function refreshQuick2(){
+     var answered = 0, yes = 0, missing = [];
+     sels2.forEach(function(s){
+       var v = quick2State[s.id] || '';
+       s.value = v;
+       if (v){
+         answered++;
+         if (v === 'si') yes++;
+         else if (s.closest('tr')) missing.push(s.closest('tr').firstElementChild.textContent.trim());
+       }
+     });
+     var qv = $('#quick2Verdict');
+     if (!qv) return;
+     if (answered < sels2.length){
+       qv.className = 'verdict no';
+       qv.textContent = 'Contesta las 6 preguntas para ver el veredicto. Llevas ' + answered + ' de 6.';
+     } else if (yes === sels2.length){
+       qv.className = 'verdict ok';
+       qv.textContent = 'Setup válido — puedes operar con tu riesgo definido. Recuerda: sin cierre manual.';
+     } else {
+       qv.className = 'verdict no';
+       qv.textContent = 'Todavía NO es entrada. Falta: ' + missing.join(' · ');
+     }
+   }
+   sels2.forEach(function(s){
+     s.addEventListener('change', function(){ quick2State[s.id] = s.value; saveJSON(QUICK2_KEY, quick2State); refreshQuick2(); });
+   });
+   refreshQuick2();
+   var qr2 = $('#quick2Reset');
+   if (qr2) qr2.addEventListener('click', function(){ quick2State = {}; saveJSON(QUICK2_KEY, quick2State); refreshQuick2(); });
+
+$('#recetaReset').addEventListener('click', function(){
     recState = {}; saveJSON(REC_KEY, recState);
     quickState = {}; saveJSON(QUICK_KEY, quickState);
     refreshReceta(); refreshQuick();
