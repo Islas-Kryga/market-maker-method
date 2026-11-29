@@ -510,7 +510,7 @@
   .btn-big{font-size:17px;padding:13px 22px}
   .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
   .pr-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px}
-  .pr-card img{width:100%;border-radius:10px;display:block;margin-bottom:8px}
+  .pr-card img{width:100%;border-radius:10px;display:block;margin-bottom:8px;cursor:zoom-in}
   .pr-card p{font-size:14px}
   .pr-btns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
   .pr-btns button{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left}
@@ -614,9 +614,9 @@ html[data-theme="dark"]{
 .tabla-card{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:14px}
 .tabla-card h4{margin-bottom:6px}
 /* Mini-tabla de lotaje */
-.lotaje-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
-.lotaje-grid label{font-size:14px;display:flex;flex-direction:column;gap:4px}
-.lotaje-grid input{padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:16px}
+.lotaje-grid{display:grid;grid-template-columns:repeat(2,minmax(120px,150px));gap:10px 14px;margin:8px 0;justify-content:start}
+.lotaje-grid label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.lotaje-grid input{width:100%;max-width:150px;box-sizing:border-box;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font-size:16px}
 .lotaje-out{display:flex;flex-wrap:wrap;gap:12px;background:var(--panel3);border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;font-size:15px}
 .lotaje-out b{color:var(--gold)}
 /* Gráficas más grandes: en móvil se desliza, en escritorio se ven anchas */
@@ -1199,40 +1199,40 @@ html[data-theme="dark"]{
 
   <div class="home-tab" data-htab="practicar" hidden><section class="dash-sec" id="practica">
     <h3>🎯 Práctica rápida — ¿Entras o no?</h3>
-    <p class="dash-sub">6 casos reales del curso. Toca tu respuesta y te dice si es correcta y por qué. <b id="prScore">0 de 6 correctas</b></p>
+    <p class="dash-sub">6 casos reales del curso. Toca tu respuesta y te dice si es correcta y por qué. Toca la imagen para verla en grande. <b id="prScore">0 de 6 correctas</b></p>
     <div class="pr-grid">
       <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="La M es para vender, y está en zona de reversión. Se entra en el 70, 79 o 100 del Fibo 1, con SL en 0.95 o 1.13.">
-        <img src="capturas/figuras-m-oro.jpg" alt="Figura M en oro" loading="lazy">
+        <img src="capturas/figuras-m-oro.jpg" title="Toca para ver en grande" alt="Figura M en oro" loading="lazy">
         <p><b>Caso 1.</b> Figura M en zona de reversión, con Fibo 1 trazado. ¿Entras?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
       </div>
       <div class="pr-card" data-answer="compra" data-label="Entro (compra)" data-why="La W es para comprar, en zona de reversión, con Fibo. Entrada en el 70, 79 o 100, SL en 0.95 o 1.13.">
-        <img src="capturas/clase-20agosto-xauusd-4h-4528-w-fib-price-action.jpg" alt="Figura W con Fibo en oro" loading="lazy">
+        <img src="capturas/clase-20agosto-xauusd-4h-4528-w-fib-price-action.jpg" title="Toca para ver en grande" alt="Figura W con Fibo en oro" loading="lazy">
         <p><b>Caso 2.</b> Figura W con Fibo en zona de reversión. ¿Entras?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
       </div>
       <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="El spike es la única confirmación válida sin figura y sin Fibo, pero solo en zona de reversión. SL debajo del cuerpo, no del último mínimo.">
-        <img src="capturas/spike-vendedor.jpg" alt="Spike vendedor" loading="lazy">
+        <img src="capturas/spike-vendedor.jpg" title="Toca para ver en grande" alt="Spike vendedor" loading="lazy">
         <p><b>Caso 3.</b> Spike vendedor en zona de reversión. ¿Entras?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
       </div>
       <div class="pr-card" data-answer="no" data-label="No entro" data-why="El doji es indecisión. Todavía no es entrada: hay que esperar la siguiente vela que confirme, que abra y supere el 50 por ciento del doji.">
-        <img src="capturas/clase-10agosto-usdjpy-4h-cuello-rechazo-doji.jpg" alt="Doji en el cuello de la figura" loading="lazy">
+        <img src="capturas/clase-10agosto-usdjpy-4h-cuello-rechazo-doji.jpg" title="Toca para ver en grande" alt="Doji en el cuello de la figura" loading="lazy">
         <p><b>Caso 4.</b> Vela doji en el cuello de la figura: indecisión. ¿Entras ya?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
       </div>
       <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="Divergencia en figura 3: el precio hace el codo más alto y el RSI lo hace más bajo, en 70. Es una confirmación más, no la entrada sola: hace falta la zona y el Fibo 2.">
-        <img src="capturas/divergencia-m-w-rsi.jpg" alt="Divergencia precio contra RSI" loading="lazy">
+        <img src="capturas/divergencia-m-w-rsi.jpg" title="Toca para ver en grande" alt="Divergencia precio contra RSI" loading="lazy">
         <p><b>Caso 5.</b> Divergencia: el precio sube y el RSI baja, en figura 3. ¿Entras?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
       </div>
       <div class="pr-card" data-answer="no" data-label="No entro" data-why="El precio está en medio del gráfico, sin zona de reversión. Nunca se compra ni se vende en medio: se compra en mínimos y se vende en máximos, siempre en zona.">
-        <img src="capturas/fractalidad-zonas-compras-ventas.jpg" alt="Zonas de compras y ventas" loading="lazy">
+        <img src="capturas/fractalidad-zonas-compras-ventas.jpg" title="Toca para ver en grande" alt="Zonas de compras y ventas" loading="lazy">
         <p><b>Caso 6.</b> El precio está en medio del gráfico, sin zona de reversión. ¿Entras?</p>
         <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
         <p class="pr-verdict" hidden></p>
@@ -3715,10 +3715,10 @@ $('#recetaReset').addEventListener('click', function(){
   document.addEventListener('click', function(e){
     var t = e.target.closest ? e.target.closest('img') : null;
     if(!t || t.hasAttribute('data-gal')) return;
-    if(!t.closest('.tr-ej,.man-media,.grp-img,.grp-gal,.quiz-q,.fig-elegante,.man-step')) return;
+    if(!t.closest('.tr-ej,.man-media,.grp-img,.grp-gal,.quiz-q,.fig-elegante,.man-step,.pr-card,.pr-grid')) return;
     var cap = '';
     var p = t.parentElement;
-    if(p){ var c = p.querySelector('.cap'); if(c) cap = c.textContent; }
+    if(p){ var c = p.querySelector('.cap'); if(!c && p.classList.contains('pr-card')) c = p.querySelector('p:not(.pr-verdict)'); if(c) cap = c.textContent; }
     openLbImg(t.getAttribute('src'), t.getAttribute('alt') || '', cap);
   });
   /* --- Mini-tablas de lotaje (paso 11 y sección Tablas) --- */
