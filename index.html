@@ -482,6 +482,41 @@
 .detalle-completo summary::after{content:" \25BE"}
 @media (max-width:640px){.tema-resumen{grid-template-columns:1fr}}
 
+
+  /* ---------- v12: hero compacto, barra fija, resumen del día, gráfica en casa, práctica ---------- */
+  .hero{padding:16px 20px;margin:14px 0 12px}
+  .hero-title{font-size:26px}
+  .hero-emblem svg{width:44px;height:44px}
+  .stickybar{position:sticky;top:0;z-index:60;display:flex;gap:8px;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--border)}
+  .sticky-btn{flex:1;border:2px solid var(--gold);background:var(--panel);color:var(--text);border-radius:12px;padding:12px 8px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+  .sticky-btn.primary{background:var(--gold);color:#111}
+  .sticky-btn:hover{filter:brightness(1.08)}
+  .dash-sec{scroll-margin-top:78px}
+  .day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .day-row{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .day-row b{font-size:15px}
+  .day-row .p{font-size:20px;font-weight:800;margin:2px 0}
+  .day-row .s{font-size:13px;color:var(--muted)}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;margin-top:6px}
+  .pill.ok{background:#1b5e20;color:#a5d6a7}
+  .pill.warn{background:#7a5c00;color:#ffe082}
+  .pill.idle{background:var(--panel2);color:var(--muted)}
+  [data-theme="light"] .pill.ok{background:#c8e6c9;color:#1b5e20}
+  [data-theme="light"] .pill.warn{background:#ffecb3;color:#7a5c00}
+  #tv_chart_home{height:460px}
+  .btn-big{font-size:17px;padding:13px 22px}
+  .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .pr-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px}
+  .pr-card img{width:100%;border-radius:10px;display:block;margin-bottom:8px}
+  .pr-card p{font-size:14px}
+  .pr-btns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .pr-btns button{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;text-align:left}
+  .pr-btns button:disabled{opacity:.55;cursor:default}
+  .pr-btns button.picked-ok{border-color:var(--green2);background:#1b5e20;color:#fff}
+  .pr-btns button.picked-bad{border-color:var(--red);background:#7f0000;color:#fff}
+  .pr-verdict{margin-top:8px;font-size:13px;border-radius:10px;padding:8px 10px}
+  .pr-verdict.ok{background:#1b5e20;color:#c8e6c9}
+  .pr-verdict.bad{background:#7f0000;color:#ffcdd2}
 </style>
 </head>
 <body>
@@ -552,7 +587,71 @@
     </div>
   </section>
 
-  <div class="progress-wrap" id="progWrap">
+  
+  <div class="stickybar" id="stickyBar">
+    <button type="button" class="sticky-btn" id="sbCalc">🧮 Calcular lote</button>
+    <button type="button" class="sticky-btn primary" id="sbNote">📝 Anotar operación</button>
+    <button type="button" class="sticky-btn" id="sbCheck">❓ ¿Entro o no?</button>
+  </div>
+
+  <section class="dash-sec" id="resumen-dia">
+    <h3>☀️ Resumen del día — dom 29 nov</h3>
+    <p class="dash-sub">Precios verificados <b>dom 29 nov ~04:36 CST</b> (cierre del viernes 27 nov; mercados cerrados en fin de semana). El ticker de arriba muestra el precio en vivo.</p>
+    <div class="day-grid">
+      <div class="day-row"><b>🟡 Oro · XAUUSD</b><div class="p">3,668.50</div><div class="s">Por encima de la ruptura 3,623 (+45.50). La zona larga 3,500–3,512 quedó 156.50 abajo.</div><span class="pill idle">Sin entrada aquí</span></div>
+      <div class="day-row"><b>⚪ Plata · XAGUSD</b><div class="p">43.70</div><div class="s">Sin zona vigente en la revisión del 26 nov. Solo referencia.</div><span class="pill idle">Referencia</span></div>
+      <div class="day-row"><b>₿ Bitcoin · BTCUSD</b><div class="p">58,369</div><div class="s">En la puerta del retest 58,000–57,062 (+369). Resistencia 61,271 · invalidación &lt; 56,750.</div><span class="pill warn">Ojo: en zona</span></div>
+      <div class="day-row"><b>📈 S&amp;P 500 · SPX</b><div class="p">7,297.49</div><div class="s">A 2.5 puntos del magnet 7,300 · arriba del muro de calls 7,277.5.</div><span class="pill warn">Pegado al magnet</span></div>
+      <div class="day-row"><b>¥ USD/JPY</b><div class="p">159.52</div><div class="s">A 0.48 de 160. Ahí interviene el gobierno japonés.</div><span class="pill warn">Ojo: intervención</span></div>
+      <div class="day-row"><b>🇲🇽 USD/MXN</b><div class="p">19.63</div><div class="s">Debajo del aviso de Daniel, 19.70 (−0.07).</div><span class="pill idle">Debajo del aviso</span></div>
+      <div class="day-row"><b>💵 DXY</b><div class="p">104.04</div><div class="s">Referencia del dólar. Sin zona marcada.</div><span class="pill idle">Referencia</span></div>
+    </div>
+    <p class="dash-note">Postura vigente: <b>NO ENTRAR</b> sin confirmación (revisión jue 26 nov, 18:05).</p>
+  </section>
+<section class="dash-sec">
+    <h3>🎯 Niveles vigentes <span class="dash-date">· última revisión: jue 26 nov, 18:05</span></h3>
+    <div class="lvl-grid">
+      <div class="lvl-card a-idea"><b>🟢 Oro — largo</b><div class="z">Entrada 3,500–3,512</div><div class="s">Stop debajo de 3,478</div><div class="t">Objetivos 3,574 / 3,623</div></div>
+      <div class="lvl-card a-fibonacci1"><b>🟢 Oro — si rompe</b><div class="z">Arriba de 3,623</div><div class="s">Stop debajo de 3,623</div><div class="t">Solo con confirmación</div></div>
+      <div class="lvl-card a-figuras"><b>🔴 Oro — corto</b><div class="z">Rechazo fallido 3,619–3,623</div><div class="s">Stop arriba de 3,690</div><div class="t">Objetivos 3,512 / 3,472</div></div>
+      <div class="lvl-card a-velas"><b>₿ BTC — esperar</b><div class="z">Retesteo 58,000–57,062</div><div class="s">Invalidación &lt; 56,750</div><div class="t">Resistencia 61,271</div></div>
+      <div class="lvl-card a-fibonacci2"><b>📈 SPX — magnet</b><div class="z">7,300 es el imán</div><div class="s">Muro de calls 7,277.5</div><div class="t">Puts 7,060.2</div></div>
+      <div class="lvl-card a-fundamental"><b>¥ USD/JPY — ojo</b><div class="z">Arriba de 160</div><div class="s">El gobierno interviene</div><div class="t">Zona 159.29 en 1D</div></div>
+      <div class="lvl-card a-exness"><b>🇲🇽 USD/MXN — aviso</b><div class="z">Daniel avisó 19.70</div><div class="s">“Les dije que iba a estallar”</div><div class="t">—</div></div>
+    </div>
+    <p class="dash-note">Postura de la última revisión: <b>NO ENTRAR</b> sin confirmación. El detalle está en la pestaña Niveles.</p>
+  </section>
+  <section class="dash-sec" id="grafica-casa">
+    <h3>📈 Gráfica en vivo</h3>
+    <p class="dash-sub">Marca las zonas, busca la figura, traza el Fibo y espera el cierre de la vela. Si ves la entrada, anótala aquí mismo.</p>
+    <div class="sym-row" id="homeSymRow">
+      <button type="button" class="sym-btn active" data-symbol="OANDA:XAUUSD" data-par="XAUUSD">Oro · XAUUSD</button><button type="button" class="sym-btn" data-symbol="OANDA:XAGUSD" data-par="XAGUSD">Plata · XAGUSD</button><button type="button" class="sym-btn" data-symbol="BITSTAMP:BTCUSD" data-par="BTCUSD">Bitcoin · BTCUSD</button><button type="button" class="sym-btn" data-symbol="SP:SPX" data-par="SPX">S&amp;P 500 · SPX</button>
+    </div>
+    <div class="sym-row" id="homeTfRow">
+      <button type="button" class="sym-btn tf-btn active" data-tf="60">1h</button><button type="button" class="sym-btn tf-btn" data-tf="240">4h</button><button type="button" class="sym-btn tf-btn" data-tf="D">1D</button>
+    </div>
+    <div id="tv_chart_home"></div>
+    <div id="tv_home_fallback" style="display:none"><b>No se pudo cargar la gráfica en vivo.</b><br>Revisa tu conexión a internet; el resto de la página sigue funcionando.</div>
+    <p style="margin-top:12px"><button type="button" class="btn btn-primary btn-big" id="quickNoteBtn">📝 Anotar operación</button> <span class="mini">Te abre el formulario aquí mismo, con el par y el precio ya puestos.</span></p>
+  </section>
+
+  <section class="dash-sec" id="quicknote" hidden>
+    <h3>📝 Anotar operación — rápido</h3>
+    <p class="dash-sub">Se guarda en tu bitácora (la misma de siempre). Al guardar, vuelves a la gráfica.</p>
+    <div class="jform">
+      <label>Fecha<input id="qnFecha" type="date"></label>
+      <label>Par<select id="qnPar"><option>XAUUSD</option><option>XAGUSD</option><option>BTCUSD</option><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>USDMXN</option><option>NZDUSD</option><option>SPX</option><option>Otro</option></select></label>
+      <label>Dirección<select id="qnDir"><option>Compra</option><option>Venta</option></select></label>
+      <label>Entrada<input id="qnEntrada" type="text" placeholder="Ej. 3,668.50"></label>
+      <label>SL<input id="qnSL" type="text" placeholder="Ej. 3,623"></label>
+      <label>TP<input id="qnTP" type="text" placeholder="Ej. 3,574"></label>
+      <label class="wide">Notas<input id="qnNotas" type="text" placeholder="Por qué entraste…"></label>
+    </div>
+    <p><button type="button" class="btn btn-primary" id="qnSave">Guardar en bitácora</button> <button type="button" class="btn" id="qnCancel">Cancelar</button></p>
+    <p class="mini" id="qnMsg" style="display:none"></p>
+    <p><button type="button" class="btn btn-ghost" id="qnBack">← Volver a la gráfica</button> <button type="button" class="btn btn-ghost" id="qnGoJournal">Ver en bitácora →</button></p>
+  </section>
+<div class="progress-wrap" id="progWrap">
     <div class="progress-top"><b>Tu progreso en el curso</b><span id="progText">Llevas 0 de 15 temas vistos</span><button type="button" id="progReset">Limpiar</button></div>
     <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
     <p class="progress-note">Se marca solo al abrir cada tema. Tu avance se guarda en este navegador.</p>
@@ -587,7 +686,50 @@
     </section>
 
     
-    <section class="dash-sec" id="ejemplos-grupo">
+    
+  <section class="dash-sec" id="practica">
+    <h3>🎯 Práctica rápida — ¿Entras o no?</h3>
+    <p class="dash-sub">6 casos reales del curso. Toca tu respuesta y te dice si es correcta y por qué. <b id="prScore">0 de 6 correctas</b></p>
+    <div class="pr-grid">
+      <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="La M es para vender, y está en zona de reversión. Se entra en el 70, 79 o 100 del Fibo 1, con SL en 0.95 o 1.13.">
+        <img src="capturas/figuras-m-oro.jpg" alt="Figura M en oro" loading="lazy">
+        <p><b>Caso 1.</b> Figura M en zona de reversión, con Fibo 1 trazado. ¿Entras?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+      <div class="pr-card" data-answer="compra" data-label="Entro (compra)" data-why="La W es para comprar, en zona de reversión, con Fibo. Entrada en el 70, 79 o 100, SL en 0.95 o 1.13.">
+        <img src="capturas/clase-20agosto-xauusd-4h-4528-w-fib-price-action.jpg" alt="Figura W con Fibo en oro" loading="lazy">
+        <p><b>Caso 2.</b> Figura W con Fibo en zona de reversión. ¿Entras?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+      <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="El spike es la única confirmación válida sin figura y sin Fibo, pero solo en zona de reversión. SL debajo del cuerpo, no del último mínimo.">
+        <img src="capturas/spike-vendedor.jpg" alt="Spike vendedor" loading="lazy">
+        <p><b>Caso 3.</b> Spike vendedor en zona de reversión. ¿Entras?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+      <div class="pr-card" data-answer="no" data-label="No entro" data-why="El doji es indecisión. Todavía no es entrada: hay que esperar la siguiente vela que confirme, que abra y supere el 50 por ciento del doji.">
+        <img src="capturas/clase-10agosto-usdjpy-4h-cuello-rechazo-doji.jpg" alt="Doji en el cuello de la figura" loading="lazy">
+        <p><b>Caso 4.</b> Vela doji en el cuello de la figura: indecisión. ¿Entras ya?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+      <div class="pr-card" data-answer="venta" data-label="Entro (venta)" data-why="Divergencia en figura 3: el precio hace el codo más alto y el RSI lo hace más bajo, en 70. Es una confirmación más, no la entrada sola: hace falta la zona y el Fibo 2.">
+        <img src="capturas/divergencia-m-w-rsi.jpg" alt="Divergencia precio contra RSI" loading="lazy">
+        <p><b>Caso 5.</b> Divergencia: el precio sube y el RSI baja, en figura 3. ¿Entras?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+      <div class="pr-card" data-answer="no" data-label="No entro" data-why="El precio está en medio del gráfico, sin zona de reversión. Nunca se compra ni se vende en medio: se compra en mínimos y se vende en máximos, siempre en zona.">
+        <img src="capturas/fractalidad-zonas-compras-ventas.jpg" alt="Zonas de compras y ventas" loading="lazy">
+        <p><b>Caso 6.</b> El precio está en medio del gráfico, sin zona de reversión. ¿Entras?</p>
+        <div class="pr-btns"><button type="button" data-pick="compra">🟢 Entro (compra)</button><button type="button" data-pick="venta">🔴 Entro (venta)</button><button type="button" data-pick="no">⏸️ No entro</button></div>
+        <p class="pr-verdict" hidden></p>
+      </div>
+    </div>
+  </section>
+<section class="dash-sec" id="ejemplos-grupo">
       <h3><svg class="dic"><use href="#ic-users"/></svg> Ejemplos del grupo: entradas reales</h3>
       <p class="dash-sub">Entradas reales que los compañeros compartieron en los 7 chats de WhatsApp del grupo. Cada tarjeta dice de qué revisión salió y qué herramienta se usó. Si un dato no está en los registros, dice «no documentado»: nada inventado.</p>
       <div class="grp-grid">
@@ -768,19 +910,7 @@
     </div>
   </section>
 
-  <section class="dash-sec">
-    <h3>🎯 Niveles vigentes <span class="dash-date">· última revisión: jue 26 nov, 18:05</span></h3>
-    <div class="lvl-grid">
-      <div class="lvl-card a-idea"><b>🟢 Oro — largo</b><div class="z">Entrada 3,500–3,512</div><div class="s">Stop debajo de 3,478</div><div class="t">Objetivos 3,574 / 3,623</div></div>
-      <div class="lvl-card a-fibonacci1"><b>🟢 Oro — si rompe</b><div class="z">Arriba de 3,623</div><div class="s">Stop debajo de 3,623</div><div class="t">Solo con confirmación</div></div>
-      <div class="lvl-card a-figuras"><b>🔴 Oro — corto</b><div class="z">Rechazo fallido 3,619–3,623</div><div class="s">Stop arriba de 3,690</div><div class="t">Objetivos 3,512 / 3,472</div></div>
-      <div class="lvl-card a-velas"><b>₿ BTC — esperar</b><div class="z">Retesteo 58,000–57,062</div><div class="s">Invalidación &lt; 56,750</div><div class="t">Resistencia 61,271</div></div>
-      <div class="lvl-card a-fibonacci2"><b>📈 SPX — magnet</b><div class="z">7,300 es el imán</div><div class="s">Muro de calls 7,277.5</div><div class="t">Puts 7,060.2</div></div>
-      <div class="lvl-card a-fundamental"><b>¥ USD/JPY — ojo</b><div class="z">Arriba de 160</div><div class="s">El gobierno interviene</div><div class="t">Zona 159.29 en 1D</div></div>
-      <div class="lvl-card a-exness"><b>🇲🇽 USD/MXN — aviso</b><div class="z">Daniel avisó 19.70</div><div class="s">“Les dije que iba a estallar”</div><div class="t">—</div></div>
-    </div>
-    <p class="dash-note">Postura de la última revisión: <b>NO ENTRAR</b> sin confirmación. El detalle está en la pestaña Niveles.</p>
-  </section>
+  
 
     <section class="dash-sec" id="entrono">
       <h3><svg class="dic"><use href="#ic-quiz"/></svg> ¿Entro o no?</h3>
@@ -2723,7 +2853,7 @@ $('#recetaReset').addEventListener('click', function(){
         var sc = document.createElement('script');
         sc.src = 'https://s3.tradingview.com/tv.js';
         sc.async = true;
-        sc.onload = function(){ tvLoaded = true; tvReady = true; buildTV(); };
+        sc.onload = function(){ tvLoaded = true; tvReady = true; buildTV(); if (window.__buildTVHome) window.__buildTVHome(); };
         sc.onerror = function(){ tvLoading = false; showTVFallback(); };
         document.head.appendChild(sc);
         tvTimer = setTimeout(function(){ if (!tvReady) showTVFallback(); }, 9000);
@@ -2735,6 +2865,7 @@ $('#recetaReset').addEventListener('click', function(){
   window.__tvInit = function(){
     var gp = $('#panel-grafica');
     if (gp && gp.classList.contains('active') && tvReady) buildTV();
+    if (tvReady && window.__buildTVHome) window.__buildTVHome();
     if (gp && gp.classList.contains('active')){ calLoaded = false; buildCal(); }
   };
   $('#symRow').addEventListener('click', function(e){
@@ -2862,6 +2993,7 @@ $('#recetaReset').addEventListener('click', function(){
       journal = []; saveJournal(); renderJournal();
     });
     renderJournal();
+    window.mmmJournalAdd = function(r){ journal.push(r); saveJournal(); renderJournal(); };
   })();
 
   /* ---------- v5: quiz ---------- */
@@ -2969,6 +3101,110 @@ $('#recetaReset').addEventListener('click', function(){
   applyTheme(root.getAttribute('data-theme') || 'dark');
   buildTape();
 })();
+
+  /* ---------- v12: barra fija, gráfica en casa, nota rápida, práctica ---------- */
+  (function(){
+    var sbCalc = document.getElementById('sbCalc');
+    if (sbCalc) sbCalc.addEventListener('click', function(){ goPanel('calculadora'); });
+    var sbCheck = document.getElementById('sbCheck');
+    if (sbCheck) sbCheck.addEventListener('click', function(){ var t = document.getElementById('entrono'); if (t) scrollToEl(t); });
+
+    var homeSymbol = 'OANDA:XAUUSD', homeInterval = '240';
+    var PRICE_MAP = {'XAUUSD':'3,668.50','XAGUSD':'43.70','BTCUSD':'58,369','SPX':'7,297.49','USDJPY':'159.52','USDMXN':'19.63'};
+    function buildTVHome(){
+      var box = document.getElementById('tv_chart_home'); if (!box || !window.TradingView) return;
+      var f = document.getElementById('tv_home_fallback'); if (f) f.style.display = 'none';
+      box.style.display = 'block'; box.innerHTML = '';
+      try {
+        new window.TradingView.widget({
+          container_id: 'tv_chart_home', symbol: homeSymbol, interval: homeInterval,
+          timezone: 'America/Mexico_City', theme: tvTheme(), style: '1', locale: 'es',
+          toolbar_bg: tvTheme() === 'light' ? '#f1f3f6' : '#131722',
+          enable_publishing: false, allow_symbol_change: true,
+          studies: ['VWAP@tv-basicstudies', 'RSI@tv-basicstudies'],
+          support_host: 'https://www.tradingview.com', width: '100%', height: 460
+        });
+      } catch (e){ if (f) f.style.display = 'block'; box.style.display = 'none'; }
+    }
+    window.__buildTVHome = buildTVHome;
+    function initTVHome(){
+      var box = document.getElementById('tv_chart_home'); if (!box) return;
+      if (window.TradingView){ buildTVHome(); return; }
+      initTV();
+      setTimeout(function(){ if (window.TradingView) buildTVHome(); }, 2500);
+    }
+    var hs = document.getElementById('homeSymRow');
+    if (hs) hs.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.sym-btn') : null; if (!b) return;
+      var btns = hs.querySelectorAll('.sym-btn'); for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      b.classList.add('active'); homeSymbol = b.getAttribute('data-symbol'); initTVHome();
+    });
+    var ht = document.getElementById('homeTfRow');
+    if (ht) ht.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.tf-btn') : null; if (!b) return;
+      var btns = ht.querySelectorAll('.tf-btn'); for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+      b.classList.add('active'); homeInterval = b.getAttribute('data-tf'); initTVHome();
+    });
+    $$('.viewbtn').forEach(function(b){ b.addEventListener('click', function(){ if (b.getAttribute('data-view') === 'mipagina') setTimeout(initTVHome, 150); }); });
+    setTimeout(function(){ var mp = document.getElementById('view-mipagina'); if (mp && !mp.hidden) initTVHome(); }, 400);
+
+    function curPar(){
+      if (homeSymbol === 'OANDA:XAUUSD') return 'XAUUSD';
+      if (homeSymbol === 'OANDA:XAGUSD') return 'XAGUSD';
+      if (homeSymbol === 'BITSTAMP:BTCUSD') return 'BTCUSD';
+      return 'SPX';
+    }
+    function openQuickNote(){
+      var f = document.getElementById('quicknote'); if (!f) return;
+      f.hidden = false;
+      var par = document.getElementById('qnPar'); if (par) par.value = curPar();
+      var ent = document.getElementById('qnEntrada'); if (ent) ent.value = PRICE_MAP[curPar()] || '';
+      var fe = document.getElementById('qnFecha');
+      if (fe && !fe.value){ try{ fe.value = new Date().toISOString().slice(0, 10); }catch(e){} }
+      var m = document.getElementById('qnMsg'); if (m) m.style.display = 'none';
+      scrollToEl(f);
+    }
+    var qnb = document.getElementById('quickNoteBtn'); if (qnb) qnb.addEventListener('click', openQuickNote);
+    var sbn = document.getElementById('sbNote'); if (sbn) sbn.addEventListener('click', openQuickNote);
+    var qnp = document.getElementById('qnPar');
+    if (qnp) qnp.addEventListener('change', function(){ var ent = document.getElementById('qnEntrada'); if (ent) ent.value = PRICE_MAP[qnp.value] || ''; });
+    function closeQuickNote(){ var f = document.getElementById('quicknote'); if (f) f.hidden = true; scrollToEl(document.getElementById('grafica-casa')); }
+    var qnc = document.getElementById('qnCancel'); if (qnc) qnc.addEventListener('click', closeQuickNote);
+    var qnbk = document.getElementById('qnBack'); if (qnbk) qnbk.addEventListener('click', closeQuickNote);
+    var qnj = document.getElementById('qnGoJournal'); if (qnj) qnj.addEventListener('click', function(){ goPanel('journal'); });
+    var qns = document.getElementById('qnSave');
+    if (qns) qns.addEventListener('click', function(){
+      var r = {fecha: document.getElementById('qnFecha').value, par: document.getElementById('qnPar').value,
+        dir: document.getElementById('qnDir').value, zona: '', figura: '', fibo: '',
+        entrada: document.getElementById('qnEntrada').value.trim(), sl: document.getElementById('qnSL').value.trim(),
+        tp: document.getElementById('qnTP').value.trim(), pips: null, pct: '',
+        notas: document.getElementById('qnNotas').value.trim()};
+      if (!r.fecha || !r.par){ alert('Pon al menos la fecha y el par.'); return; }
+      if (window.mmmJournalAdd){ window.mmmJournalAdd(r); }
+      else { try{ var arr = JSON.parse(localStorage.getItem('mmm-journal-v1')) || []; arr.push(r); localStorage.setItem('mmm-journal-v1', JSON.stringify(arr)); }catch(e){} }
+      var m = document.getElementById('qnMsg'); if (m){ m.style.display = 'block'; m.textContent = '✓ Guardada en tu bitácora.'; }
+      ['qnSL', 'qnTP', 'qnNotas'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = ''; });
+      setTimeout(closeQuickNote, 900);
+    });
+
+    var prScore = 0;
+    $$('.pr-card').forEach(function(card){
+      var btns = card.querySelector('.pr-btns'); if (!btns) return;
+      btns.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('button') : null;
+        if (!b || card.getAttribute('data-done')) return;
+        card.setAttribute('data-done', '1');
+        var ok = b.getAttribute('data-pick') === card.getAttribute('data-answer');
+        if (ok) prScore++;
+        var v = card.querySelector('.pr-verdict');
+        if (v){ v.hidden = false; v.className = 'pr-verdict ' + (ok ? 'ok' : 'bad');
+          v.textContent = (ok ? '✓ Correcto. ' : '✕ No es esa. La correcta era: ' + card.getAttribute('data-label') + '. ') + card.getAttribute('data-why'); }
+        var all = btns.querySelectorAll('button');
+        for (var i = 0; i < all.length; i++){ all[i].disabled = true; if (all[i] === b) all[i].classList.add(ok ? 'picked-ok' : 'picked-bad'); }
+        var s = document.getElementById('prScore'); if (s) s.textContent = prScore + ' de 6 correctas';
+      });
+    });
+  })();
 </script>
 </body>
 </html>
