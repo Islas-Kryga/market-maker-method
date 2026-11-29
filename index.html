@@ -245,6 +245,16 @@
   .err-item .mini{margin:6px 0 0}
   .win{color:var(--green2);font-weight:700} .loss{color:var(--red);font-weight:700}
   #tv_calendar{min-height:520px}
+
+  .fibo-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  @media(max-width:760px){.fibo-duo{grid-template-columns:1fr}}
+  .fibo-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--panel2)}
+  .fibo-card h4{margin:0 0 6px;font-size:15px}
+  .fibo-card .trace{margin:0 0 8px}
+  .fibo-card figure{margin:0}
+  .callout{border:1px solid var(--gold);border-left:4px solid var(--gold);border-radius:12px;padding:12px;margin:14px 0;background:var(--panel2)}
+  .mini-sec h4{margin:14px 0 4px;font-size:15px}
+  .mini-sec ul{margin:6px 0}
 </style>
 </head>
 <body>
@@ -544,25 +554,25 @@
     <button type="button" class="tab jump" data-target="grafica">→ Gráfica en vivo</button>
   </div>
   <h3 style="margin:12px 0 6px;font-size:16px">Fibo 1 — paso a paso</h3>
-  <div class="fibo-toggle" role="group" aria-label="Figura para el Fibo 1">
-    <button type="button" class="ft-btn active" data-fibo="m">Figura M · venta</button>
-    <button type="button" class="ft-btn" data-fibo="w">Figura W · compra</button>
-  </div>
-  <div class="fibo-view" id="fibo1-m">
+  <div class="fibo-duo">
+  <div class="fibo-card" id="fibo1-m">
+    <h4>Figura M · venta</h4>
     <p class="trace"><b>Traza: de arriba a abajo.</b> Del fin del impulso (arriba) al fin del retroceso (abajo). <b>0 en el cuello de la M · 1 (100) en el codo izquierdo.</b> Si hay spike, traza desde el spike, no desde el cuerpo.</p>
     <figure>
       <img data-gal="22" src="capturas/fibo1-trazado-m-oro.jpg" alt="Trazado del Fibonacci 1 en una M en oro 4h">
       <figcaption><b>De dónde a dónde (M, XAUUSD 4h).</b> La flecha roja marca el trazo: del fin del impulso (arriba) al fin del retroceso (abajo). Niveles visibles: 1.13, 1, 0.95, 0.79, 0.705, 0.618, 0 y extensiones. Abajo, la zona verde (PRZ). Clase 21, módulo 2.</figcaption>
     </figure>
   </div>
-  <div class="fibo-view" id="fibo1-w" hidden>
+  <div class="fibo-card" id="fibo1-w">
+    <h4>Figura W · compra</h4>
     <p class="trace"><b>Traza: de abajo a arriba.</b> Del fin del retroceso (abajo) al fin del impulso (arriba). <b>0 abajo · 1 (100) arriba.</b> Si hay spike, traza desde el spike, no desde el cuerpo.</p>
     <figure>
       <img data-gal="23" src="capturas/fibo1-w-oro-real.jpg" alt="Fibonacci 1 en una W real en oro 4h">
       <figcaption><b>De dónde a dónde (W, XAUUSD 4h).</b> La W se forma sobre la zona verde; niveles 0, 0.618, 0.705, 0.79, 1 y 1.13 a la derecha. El trazo es al revés que en la M: de abajo a arriba. Clase 22, módulo 2.</figcaption>
     </figure>
   </div>
-  <ol class="steps">
+</div>
+<ol class="steps">
     <li><span class="k">1</span><div><b>Solo con figura y solo en zona de reversión.</b> M: codo derecho a la misma altura o más bajo (venta). W: codos a la misma altura o codo derecho más alto (compra). Sin zona, no hay operación.</div></li>
     <li><span class="k">2</span><div><b>Traza del fin del impulso al fin del retroceso</b> (ver imágenes arriba). Jala el fibo a la derecha para que los números no tapen el gráfico. Anticipa: se traza <b>antes</b> de que la figura se forme.</div></li>
     <li><span class="k">3</span><div><b>Entradas (azul): 70% · 79% · 100%.</b> Son una <b>zona de entrada</b>, no líneas exactas: puedes entrar entre niveles.</div></li>
@@ -598,7 +608,62 @@
     <img data-gal="32" src="capturas/fibo1-lineas-70-79-100-w.jpg" alt="Fibo 1 en una W en oro 4h">
     <figcaption><b><b>Fibo 1 en una W (XAUUSD 4h).</b> Niveles 1.13, 1, 0.95, 0.79 (circulado), 0.705, 0.618 y 0; zona verde (PRZ) y la W dibujada en rojo. Clase 21, módulo 2.</b></figcaption>
   </figure>
-<details class="detalle" data-tags="Fibonacci"><summary><span class="d-arrow">▸</span>Detalle completo · Fibonacci 1 y Fibonacci 2<span class="d-tags"><span class="d-tag" data-tag="Fibonacci">Fibonacci</span></span></summary><div class="detalle-body"><div class="corr"><b>⚠️ Corrección (Clase 22, módulo 2):</b> en el módulo 1 se escuchó “1.3”; Guillermo aclara que los niveles de SL del Fibo 1 son <b>0.95 y 1.13, no 1.3</b>. Donde abajo dice 1.3, léelo como 1.13.</div><h4>Dos Fibonaccis, misma base</h4>
+
+  <div class="callout"><b>⚠️ Corrección (Clase 22, módulo 2):</b> en el módulo 1 se escuchó "1.3"; Guillermo aclara que los niveles de SL del Fibo 1 son <b>0.95 y 1.13, no 1.3</b>.</div>
+
+  <div class="mini-sec">
+  <h3 style="margin:12px 0 6px;font-size:16px">Fibo 1 — detalle completo</h3>
+  <p><b>Dos Fibonaccis, misma base:</b> el Fibo 1 y el Fibo 2 se trazan a la misma altura (el 100% de uno a la misma altura que el 100% del otro, y el 0% igual que el 0%). Dependen del tipo de figura.</p>
+
+  <h4>Qué figura usa cuál</h4>
+  <ul>
+    <li><b>M con ambas patas a la misma altura</b> → Fibo 1, sí o sí; hasta la segunda pata daría el 100%.</li>
+    <li><b>M con pata derecha más baja</b> que la izquierda → sigue siendo Fibo 1.</li>
+    <li><b>W con pata derecha a la misma altura</b> que la izquierda → Fibo 1 (compras).</li>
+    <li><b>W con pata derecha más alta</b> que la izquierda → Fibo 1 (compras).</li>
+    <li>Consejo: <b>traza siempre primero el Fibo 1.</b> Si se expande y te toca el SL, no pasa nada: es una pérdida ya aceptada; cambias al Fibo 2 en un segundo.</li>
+  </ul>
+
+  <h4>Cómo trazarlo — regla obligatoria</h4>
+  <ul>
+    <li><b>M: de arriba a abajo, de izquierda a derecha.</b> El inicio del Fibo es SIEMPRE el 100%; donde terminas (fin del retroceso = inicio del impulso) es SIEMPRE el 0%. Si tu 0% queda arriba, está mal trazado.</li>
+    <li><b>W: de abajo hacia arriba</b>, igual: desde el inicio del retroceso hasta el inicio del impulso. Siempre de izquierda a derecha.</li>
+    <li><b>Mecha o cuerpo:</b> si hay mecha, se traza desde la mecha; si es cuerpo, desde el cuerpo; si uno tiene mecha y el otro es cuerpo, de la mecha al cuerpo.</li>
+    <li><b>Cuándo se puede trazar:</b> cuando el retroceso terminó y empieza a generarse un posible impulso ("el piquito"). Hay que ver que el retroceso terminó.</li>
+    <li><b>Jala el Fibo a la derecha</b> para que los números no tapen el gráfico.</li>
+  </ul>
+
+  <h4>Entradas y stop loss</h4>
+  <ul>
+    <li>Entradas (azul): <b>70% · 79% · 100%</b>. Son una <b>zona de entrada</b>: puedes entrar entre niveles, un poco más arriba o en medio. Si el mercado sube un poco y vuelve a caer, la entrada sigue válida mientras estés dentro de los niveles.</li>
+    <li>SL (rojo): <b>0.95</b> (más riesgoso, más probable que se toque) o <b>1.13</b> (más recomendado, más conservador). Guillermo usa 1.13 generalmente; a veces 0.95. Si entras en 100%, el SL va a 1.13; si entras en 70 o 79, a 0.95 o a 1.13. Agrega unos pips más arriba de 1.13 de margen.</li>
+    <li>SL más pequeño → lotaje más grande con el mismo riesgo → más ganancia, pero más riesgo de que se toque el SL.</li>
+    <li>Preferiría 1,000 veces entrar en 100% que en 70 o 79, porque entonces su zona límite es 1.13 (la más pequeña).</li>
+    <li><b>No entres al toque:</b> espera a que la vela cierre y mira cómo abre la nueva. La configuración de vela confirma la ejecución.</li>
+    <li>R/R a priori: <b>6:1–7:1</b>, siempre dentro de tu gestión de riesgo. Ejecutar donde ya pasó da 2:1, que es basura.</li>
+  </ul>
+
+  <h4>Por qué anticipar</h4>
+  <p>Si encuentras la figura ya formada, ya no puedes entrar: la venta ahí tendría un SL muy grande y un TP pequeño. Anticipando, el ratio pasó de <b>3:1 a 9:1</b> con un SL más pequeño.</p>
+
+  <h4>Confluencias</h4>
+  <p>Momentos de manipulación (<b>lunes, miércoles, viernes</b>; inicio/fin de día, semana y sesión) + <b>Forex Session Overlap</b> (Londres–Nueva York) + configuración de vela. Su ejemplo favorito: el spike.</p>
+
+  <h4>Una vez ejecutada, no mover nada</h4>
+  <p>Solo tres salidas: <b>SL, nivel protegido (breakeven o en ganancia) o TP</b>. Ni cierre manual, ni agrandar ni quitar el SL. Los movimientos erráticos son para asustar y que cierres manual: déjalo correr.</p>
+
+  <h4>Parámetros y plantilla (Clase 22)</h4>
+  <ul>
+    <li>Herramienta <b>"Fibonacci retracement"</b> (NO extension). Doble clic en el Fibo trazado o en el engrane de configuración.</li>
+    <li>Copia los parámetros tal cual: <b>79%, 70% y 100% en azul</b> (entrada/ganancia); <b>0.95 y 1.13 en rojo</b> (SL); fondo oscuro si quieres los mismos colores.</li>
+    <li>Plantilla → <b>"Guardar como"</b>, ponle nombre, guardar, aceptar. Para el Fibo 2 usa OTRO número de plantilla, si no se sobrescribe el primero.</li>
+    <li>Para cambiar de fibo en el gráfico: toca el Fibo, toca la barrita, toca el icono de plantillas (tres cuadritos con +) y elige la otra plantilla.</li>
+  </ul>
+
+  <p><b>Regla final:</b> el Fibo 1 debe estar en <b>zonas de manipulación y zonas de reversión</b> para mejor efectividad. Si no hay manipulación u overlap, se puede usar, pero <b>sí o sí en zonas de reversión</b>.</p>
+  </div>
+
+  <details class="detalle" data-tags="Fibonacci"><summary><span class="d-arrow">▸</span>Transcripción completa · Fibonacci 1 y 2 (texto largo, referencia)<span class="d-tags"><span class="d-tag" data-tag="Fibonacci">Fibonacci</span></span></summary><div class="detalle-body"><div class="corr"><b>⚠️ Corrección (Clase 22, módulo 2):</b> en el módulo 1 se escuchó “1.3”; Guillermo aclara que los niveles de SL del Fibo 1 son <b>0.95 y 1.13, no 1.3</b>. Donde abajo dice 1.3, léelo como 1.13.</div><h4>Dos Fibonaccis, misma base</h4>
 <ul><li>Fibonacci #1 y Fibonacci #2 se trazan a la misma altura (el 100% de uno a la misma altura que el 100% del otro, y el 0% igual que el 0%), con una diferencia que se explica después. Dependen del tipo de figura.</li><li>En el gráfico de TradingView los niveles visibles son: 0, 0.236, 0.382, 0.5, 0.618, 0.786, 0.886, 1.0, 1.27, 1.414, 1.618.</li><li><b>Configuración en TradingView:</b> doble clic al Fibonacci trazado (o la barrita con la llavecita), seleccionar una plantilla, darle "Guardar como" una vez metidos los datos para que se guarde (si no se guarda, se borra). Para el otro Fibonacci, seleccionar OTRO número de plantilla para guardar sus configuraciones — si no, se sobrescribe el primero.</li><li>El Fibonacci no se modifica; siempre será el mismo, a menos que se cambie de un Fibonacci al otro.</li></ul>
 <h4>Fibonacci #1 — entradas y stop losses</h4>
 <ul><li>Tres niveles de entrada (en azul): <b>70%, 79% y 100%</b>.</li><li>Las líneas rojas son donde va el stop loss.</li><li>Se puede entrar un poco más arriba, o en medio de dos niveles — estás dentro del rango.</li><li>Dos opciones de SL:</li><ul><li><b>#1 en 0.95</b> — más riesgoso: muy probable que el SL se toque; riesgo moderado.</li><li><b>#2 en 1.13</b> — más recomendado, más conservador y seguro.</li></ul><li>El take profit por defecto de este Fibonacci vale menos de 1% (audio confuso).</li><li>SL más pequeño → lotaje más grande arriesgando el mismo dinero (riesgo por porcentaje, tamaño de cuenta, % de riesgo y tamaño de SL) → más ganancia, pero más riesgo de que se toque el SL.</li><li>Él generalmente usa 1.13; a veces 0.95 solo porque quiere. Preferiría 1,000 veces entrar en 100% que en 70 o 79, porque entonces su zona límite es 1.13 (la más pequeña).</li><li>Siempre agregar unos pips más arriba de 1.13 de margen para que el mercado no vuele el SL. Los SL siempre van en las zonas indicadas.</li><li>Si entras en 100%, el SL iría a 1.13. Si entras en 70 o 79, el SL va a 0.95 o a 1.13.</li></ul>
@@ -618,7 +683,7 @@
 <ul><li><b>Order block + zona dorada de Fibonacci (60%, 69%, 79%)</b> en confluencia da más probabilidad.</li><li>Discrepancia de audio sin resolver: en la primera vista de la Clase 4 se anotó 60/69/79; en el repaso se escuchó "60, 61, 79" (probable 60/61.8/79).</li><li>En la Clase 3 la Golden Zone se menciona solo como referencia: Fibonacci 70.79% dentro del FVG (solo lo menciona, no lo enseña ahí).</li><li>En el repaso de la Clase 3: zona dorada de Fibonacci mencionada como referencia (70, 79%).</li><li>En la Clase 7: su centro de Fibonacci es 70, 79% (la zona dorada); pone su posición larga en 79% — "100% de precisión" (en el ejemplo de cómo engañan los gurús).</li><li>Fibonacci del punto de impulso del retroceso, velas en niveles 70–79% o 100%, velas pequeñas con mechas, sin cuerpo, con agotamiento (ejemplo de proyección para vender).</li></ul>
 <h4>Fibonacci y manipulación</h4>
 <ul><li>El Fibonacci #2 es un tema de posible manipulación del mercado: los niveles buscan la extensión del movimiento y la caza de stops.</li><li><b>Stop hunt:</b> el mercado viene a esta zona, donde hay alta probabilidad de compras, y la gente, o la mayoría, querrá comprar ahí. Lo que haría el mercado es volar el stop loss de la mayoría, y posiblemente generar un stop hunt para luego dar un verdadero movimiento.</li><li>Un caso que NO aplica al Fibonacci #2: un movimiento con mucha fuerza alcista, aunque después de la vela alcista se generó una bajista que cubrió casi la mitad del cuerpo. Para él es difícil creer que vaya a caer; siente que va a subir. Sin embargo, no se descarta. Si alguien quiere ejecutar: SL por aquí, TP por aquí; sería un <b>6, 7:1, casi 7:1</b>, con TP en 0.618.</li><li>Ejemplo: <b>257 de TP, 23 de stop loss</b>, muy bien (~10:1), aunque no le gustan esos tipos de estructuras ("mentirosas").</li><li>Los retrocesos, el precio hacia los niveles de Fibonacci, es similar a tomar toda la liquidez de arriba. Hay zonas de niveles de liquidez, zonas de toma de liquidez, zonas que pensamos que son zonas de liquidez pero la liquidez está más arriba, y zonas de manipulación. Él no maneja liquidez ni toma de liquidez; maneja zonas de manipulación. Las zonas de liquidez sí funcionan, pero las zonas de manipulación también. Prefiere las de manipulación porque no está operando el mercado todo el tiempo, es un poco más preciso, tiene mejores rangos de SL y TP, y es más probable que su SL no se vuele.</li><li>El mercado va a sacar o limpiar la mesa — limpiando las operaciones abiertas, tomando el dinero de la gente — y algo vuela eso, cae.</li></ul></div></details>
-<details class="detalle" data-tags="Fibonacci"><summary><span class="d-arrow">▸</span>Detalle completo · Fibonacci parte 1–3 (CLASES 21, 22 y 23)<span class="d-tags"><span class="d-tag" data-tag="Fibonacci">Fibonacci</span></span></summary><div class="detalle-body"><h5>Dos Fibonaccis, solo con figuras</h5>
+<details class="detalle" data-tags="Fibonacci"><summary><span class="d-arrow">▸</span>Transcripción completa · Fibonacci, Clases 21, 22 y 23 (texto largo, referencia)<span class="d-tags"><span class="d-tag" data-tag="Fibonacci">Fibonacci</span></span></summary><div class="detalle-body"><h5>Dos Fibonaccis, solo con figuras</h5>
 <ul><li>"Yo tengo dos fibos, el fibo 1 y el fibo 2; vamos a hacer la división de una vez. Estos Fibonacci única y exclusivamente se van a utilizar con figuras."</li><li><b>Estos fibos NO se usan para retrocesos como se usa un Fibonacci normalmente; se usan en las figuras, para buscar las figuras, no de manera tradicional.</b></li><li>El fibo se debe aplicar <b>solo</b> cuando se está en zonas de reversión, zonas de interés, nada más.</li><li>El Fibonacci ayuda a <b>anticipar</b> la figura; al acercarse a una zona de reversión necesito un movimiento similar a este: prácticamente la figura ya está hecha, faltando solo la pieza que se acaba de dibujar.</li><li>El fibo se traza de un punto a un punto específico para ver los niveles: este movimiento es el <b>impulso</b>; el impulso termina en la zona de reversión y empieza un <b>retroceso</b>; el retroceso termina su ciclo en la zona de reversión y empieza un pequeño impulso.</li></ul>
 <h5>Fibo 1 (CLASES 21 y 22)</h5>
 <ul><li><b>El Fibo 1</b> trabaja con las M que tienen el codo derecho a la misma altura y el codo derecho más bajo que el izquierdo, y con las W que tienen los codos a la misma altura y el codo derecho más alto que el izquierdo. Son las cuatro figuras principales y las entradas más comunes que vamos a encontrar con Fibonacci.</li><li><b>En la M (de arriba a abajo):</b> el fibo en las M se toma desde donde termina el impulso hasta donde termina el retroceso, estando en una zona de reversión, de este punto a este punto. El impulso termina → el retroceso empieza → el retroceso termina → el nuevo impulso empieza. Se traza de arriba hacia abajo, para que los dígitos queden: el <b>0 en el cuello de la M</b> y el <b>1 (100) en el codo izquierdo</b>.</li><li><b>En la W (de abajo a arriba):</b> ahora el fibo se traza al revés: en vez de arriba a abajo, de abajo a arriba. La secuencia: el inicio del retroceso, ese retroceso termina, el impulso empieza; el impulso termina, un nuevo retroceso empieza otra vez.</li><li><b>Se toman los spikes:</b> si hay un spike, dibujar el fibo en los spikes, desde aquí hasta el final del retroceso; <b>no</b> dibujar desde el cuerpo de la vela: dibujar desde el spike.</li><li>Mueve el fibo de izquierda a derecha para que los valores queden a un lado y no tapen el gráfico: el 0 sigue aquí y el 1 sigue aquí.</li><li>Los dígitos principales son el <b>0 y el 1</b>; estos números siempre van a coincidir con las zonas.</li><li><b>Niveles de entrada (azules): 70%, 79% y 100%.</b> Este fibo tiene 3 líneas azules y dos rojas; las dos de abajo son el 70% y el 79%, y la de arriba es el 1 o el 100%.</li><li><b>Niveles de stop loss (rojos): 0.95 y 1.13.</b> (En la CLASE 21 el audio sonaba como "1.3"; en la CLASE 22 Guillermo dice claramente "el 95 y el 1 punto 13": los niveles de stop loss del Fibo 1 son <b>0.95 y 1.13</b>, no 1.3. Duda resuelta.)</li><li>Esperamos que la figura llegue a cualquiera de estos dos niveles (70% o 79%). Si rechaza ahí, fíjense qué figura deja: la <b>M con el codo derecho más bajo que el izquierdo</b>. O si sube hasta el 100% y rechaza ahí, también deja la <b>M con los dos codos a la misma altura</b>. En la W: la doble U con el codo derecho más alto que el izquierdo, o el codo derecho a la misma altura que el izquierdo.</li><li><b>Las tres líneas azules van a ser tu punto de entrada. ¿Cómo entramos en estas líneas?</b> No entramos específicamente al toque. Siempre hay que esperar a que la vela actual en juego termine su ciclo de vida, por así decirlo, para que se abra la nueva, y ver cómo se abre: ver con qué mecha cierra y cómo se abre la nueva.</li><li>Se puede entrar en el 79%, entre las 2 líneas azules, sobre las líneas azules. <b>Estas dos líneas azules son tu zona de entrada.</b> No es que necesariamente tengas que esperar a que toque un nivel específico para ejecutar. Puedes ejecutar todo entre esos dos niveles. En esos dos niveles puedes ejecutar.</li><li>Puede pasar que el mercado suba un poco y vuelva a caer: no importa, la entrada sigue siendo válida porque sigue dentro de tus niveles. Supón que se te pasó, no entraste ahorita aquí, pero el mercado empieza a caer aquí, y al entrar aquí puedes ejecutar una venta; probablemente el mercado siga cayendo, y como entraste entre los niveles, tienes una orden interesante con un stop loss, ya sea en 0.95, en 1.13, o más arriba: cualquiera de las opciones para colocar el stop loss es válida. ¿Cuál tomo? La que quieras, la que te sientas más cómodo, siempre y cuando tengan una relación riesgo-beneficio, a priori, de <b>6 a 1, 7 a 1</b>.</li><li>Y obviamente que estén en línea con tu gestión de riesgo: nunca salirse de la gestión de riesgo como debe ser.</li><li><b>No hay manera de saber si pasará en el 70%, en el 79%, en el 100%.</b> Estos son tus niveles de posible ejecución. No son niveles que garanticen que el mercado llegará ahí y que pasará. Nada en este mercado te garantiza eso. Nada: no hay nada que te lo garantice, ni una estrategia que te lo garantice. Lo que hacemos aquí es poner de este lado de la balanza la probabilidad de que lo que buscamos suceda. Tu única manera de tener probabilidades más precisas es esperar a que el mercado llegue a esos dos niveles y de esa manera ver cómo hace una configuración de vela que confirme la ejecución de la orden.</li><li><b>Por qué anticipar:</b> si encuentras la figura ya formada, ya no puedes entrar: ya va muy avanzada; una venta ahí tendría un stop loss muy grande y un take profit pequeño, una relación riesgo-beneficio muy pequeña. Anticipando, la relación pasó de <b>3 a 1 a 9 a 1</b> con un stop loss más pequeño: más ganancia a costa de menos pérdida.</li><li><b>Confluencias:</b> momentos de manipulación (<b>lunes, miércoles, viernes</b>; inicio/fin de día, semana y sesión) + <b>Forex Session Overlap</b> (Londres–Nueva York) + configuración de vela. Su ejemplo favorito: el spike.</li><li><b>Su ejemplo favorito: el spike.</b> La vela tiene 10 segundos, la vela de 10 segundos cierra así con un spike abajo; estás en un traslape de sesiones, te encuentras en un momento de manipulación, ejecutas tu orden al cierre de la vela, con estos stop losses, corto, y nos vamos, muy probablemente, a un verdadero movimiento.</li><li><b>Una vez ejecutada, no mover nada:</b> ni cierre manual, ni agrandar ni quitar el SL. Solo tres salidas: SL, nivel protegido (breakeven o en ganancia) o TP. Los movimientos erráticos son para asustar y que cierres manual: déjalo correr.</li><li>Recuerden su stop loss: hay tres reglas: toca el stop loss, toca un nivel protegido, ya sea en <b>breakeven o en ganancia</b>, o toca el <b>take profit</b>. No cerramos manualmente, no agrandamos el stop loss, y no quitamos el stop loss.</li></ul>
@@ -651,7 +716,7 @@
     <li><span class="k">3</span><div><b>Entradas: 1.27 · 1.41 · 1.618.</b> Son <b>zonas, no líneas exactas</b>: puedes entrar en medio, y si el precio ya pasó el 1.27 y vuelve, puedes entrar de nuevo — que haya pasado no cancela la entrada.</div></li>
     <li><span class="k">4</span><div><b>1.27 es el favorito</b> (llega rápido al TP). <b>1.618 es el favorito para grandes retornos:</b> SL más chico (20–30 pips por par; oro 50–70) → lotes grandes con poco riesgo.</div></li>
     <li><span class="k">5</span><div><b>SL siempre más allá del 1.618:</b> debajo (compras) / arriba (ventas).</div></li>
-    <li><span class="k">6</span><div><b>La vela confirmadora debe cerrar con confirmación.</b> ¿Qué fibo uso? Con momento de manipulación + traslape, prueba el 2; Guillermo siempre empieza con el 1. <b>Recuperación tras 2 SL (4%):</b> entrar en 1.27, proteger a breakeven y hacer trailing.</div></li>
+    <li><span class="k">6</span><div><b>La vela confirmadora debe cerrar con confirmación.</b> Si la vela aún no cierra, puede dejar de ser un spike y volverse una vela completa en contra: no entres. ¿Qué fibo uso? Con momento de manipulación + traslape, prueba el 2; Guillermo siempre empieza con el 1.</div></li>
   </ol>
   <table class="valtable">
     <tr><th>Nivel</th><th>Para qué</th></tr>
@@ -687,7 +752,47 @@
     <img data-gal="33" src="capturas/fibo2-niveles-127-141-zona.jpg" alt="Fibo 2 en CHFJPY 4h con niveles 1.27, 1.41 y 1.618">
     <figcaption><b><b>Fibo 2 en CHFJPY 4h.</b> Niveles 1.272, 1.414 y 1.618 (circulado en rojo); zona verde de ejecución entre 1.27 y 1.618 y la M dibujada en rojo. Clase 23, módulo 2.</b></figcaption>
   </figure>
-  <p class="mini">El detalle completo de ambos Fibos (tablas de entradas y SL, secuencia de tres intentos, Golden Zone, parámetros) está en el <b>Tema 4 · Fibonacci 1</b>, al final de esa pestaña.</p>
+  
+  <div class="mini-sec">
+  <h3 style="margin:12px 0 6px;font-size:16px">Fibo 2 — detalle completo</h3>
+
+  <h4>Qué figura usa cuál</h4>
+  <ul>
+    <li><b>Solo las terceras figuras:</b> M con el codo derecho <b>más alto</b> que el izquierdo (su favorita) y W con el codo derecho <b>más bajo</b> que el izquierdo.</li>
+    <li>La M va <b>por debajo</b> de la zona de reversión; la W, <b>por encima</b>. Estar cerca de la zona vale: hay un margen de error normal.</li>
+    <li>Distinción: el Fibo 1 tiene el 70 y 79%; el Fibo 2 trabaja <b>por encima del 100%</b> (niveles de extensión). No hay manera de confundirlos.</li>
+  </ul>
+
+  <h4>Los niveles son zonas, no líneas</h4>
+  <p>Puedes ejecutar en el medio, entre niveles. Si el precio ya cruzó el 1.27 o el 1.41 y vuelve, puedes entrar de nuevo: que haya pasado no cancela la entrada. Nunca te digas "el 1.27 ya pasó, tengo que ir al 1.618": quizá el mercado cae antes y te pierdes la entrada.</p>
+
+  <h4>SL por par</h4>
+  <ul>
+    <li>EUR/USD (el que menos se mueve en puntos): SL de hasta <b>5, 6, incluso 7 pips</b>.</li>
+    <li>Oro, US30, US100: SL más grandes. Oro: <b>50–70 pips</b> (una vela de oro 4h puede medir 349 pips; una similar en EUR/USD, solo 3).</li>
+    <li>En ventas, el SL va <b>por encima del 1.618</b>, unos pips (agrega el spread o 5, 10, 15 o 20 pips, como te guste). Entrando en el 1.618 el SL es el más pequeño → lotaje más grande → más ganancia si se cubre.</li>
+  </ul>
+
+  <h4>Cambio de Fibo tras 2 SL — la recuperación (secuencia de tres intentos)</h4>
+  <ol class="steps">
+    <li><span class="k">1</span><div><b>Intento 1 (Fibo 1):</b> entradas en 70, 79 o 100%, SL en 0.95 o 1.13. Si te toca el SL, la figura sigue válida.</div></li>
+    <li><span class="k">2</span><div><b>Intento 2 (Fibo 1):</b> si sube al 100%, ejecutas ahí con SL en 1.13. Si también te lo vuela, cambias de Fibonacci.</div></li>
+    <li><span class="k">3</span><div><b>Intento 3 (Fibo 2):</b> esperas a que llegue a tu zona y ejecutas en <b>1.27</b>, con SL arriba del 1.618. Con confirmación: la vela que confirma debe cerrar.</div></li>
+    <li><span class="k">4</span><div><b>Proteger y trailing:</b> mueves el SL al punto de entrada (breakeven) y luego lo vas subiendo. Si el mercado vuelve, se cierra solo en breakeven o en ganancia.</div></li>
+  </ol>
+  <p>Peor caso: dos SL a 2% = <b>4% de la cuenta</b> (o tres operaciones a ~1% = ~3%). Una operación ganadora con el Fibo 2 recupera ese 4% e incluso 3–4 veces más. <b>No pasa nada si pierdes una entrada: los fibos se trabajan si se hacen los cambios.</b></p>
+
+  <h4>Win-rate y retornos</h4>
+  <p>De 10 operaciones con el Fibo 1 ganarías hasta <b>4 de 10</b>; con el Fibo 2, <b>5 de 10</b>. Una más puede significar 20% o 30% extra en la cuenta. Con el Fibo 2 y SL muy cortos se habla de retornos de <b>20, 25, 30%, incluso 50 o 100% de la cuenta</b>. El 1.27 es el favorito por probabilidad; el 1.618, por grandes retornos.</p>
+
+  <h4>Golden Zone (zona dorada)</h4>
+  <p><b>Order block + zona dorada de Fibonacci (60%, 69%, 79%)</b> en confluencia da más probabilidad. Nota: en el repaso se escuchó "60, 61, 79" (probable 60/61.8/79); la referencia principal es 60/69/79.</p>
+
+  <h4>Fibo 2 y manipulación (stop hunt)</h4>
+  <p>El mercado viene a esta zona donde la mayoría querrá comprar, <b>vuela el stop loss de la mayoría</b> (stop hunt) y luego da el verdadero movimiento. Por eso el Fibo 2 es un tema de posible manipulación: sus niveles buscan la extensión y la caza de stops.</p>
+  </div>
+
+  <p class="mini">Las transcripciones completas de las Clases 21–23 están en el <b>Tema 4 · Fibonacci 1</b>, al final de esa pestaña.</p>
 
   <div class="notes-box">
     <h3>📝 Mis notas — Tema 5 · Fibonacci 2</h3>
